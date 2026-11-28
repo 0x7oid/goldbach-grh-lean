@@ -1,0 +1,5 @@
+(∀ n h a b k l : Nat,
+  h*a < n → h*b < n → n < (h+1)*a → n < (h+1)*b → k*a+l*b ≠ n) ∧
+(∀ (s : Finset Nat) (f : Nat → Real) (n : Real),
+  s.sum (fun a => (s.erase a).sum (fun b => -n*(f a*f b))) =
+    -n*((s.sum f)^2 - s.sum (fun a => (f a)^2)))

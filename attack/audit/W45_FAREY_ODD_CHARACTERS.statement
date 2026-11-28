@@ -1,0 +1,10 @@
+∀ (p : Nat) [Fact (Nat.Prime p)] (W : (ZMod p)ˣ → Complex)
+    (χ : (ZMod p)ˣ →* Complex),
+  let K := fun u : (ZMod p)ˣ =>
+    ((Real.cos (Real.pi * ((u : ZMod p).val : Real) / p) /
+      Real.sin (Real.pi * ((u : ZMod p).val : Real) / p) : Real) : Complex)
+  let C := Finset.univ.sum (fun u : (ZMod p)ˣ => χ u * K u)
+  (Finset.univ.sum (fun a : (ZMod p)ˣ =>
+    χ a * Finset.univ.sum (fun r : (ZMod p)ˣ => W r * K (a*r))) =
+    C * Finset.univ.sum (fun r : (ZMod p)ˣ => W r * χ (r⁻¹))) ∧
+  (χ (-1) = 1 → C = 0)

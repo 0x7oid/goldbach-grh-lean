@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/blockers v1",
-  "updated_at": "2026-11-26T23:00:00Z",
+  "updated_at": "2026-11-28T17:42:43.507435+00:00",
   "note": "Enriched from audit/REPO_AUDIT.md (25 blockers catalogued); 7 highest-value seeded here.",
   "blockers": [
     {
@@ -145,7 +145,7 @@
       "why": "Weights a_n^\u00b1 = K^-1 w(n)(1\u00b1lambda(n)) pass divisor tests to any level <1 under RH yet the plus sequence has no primes \u2014 sieve-only routes cannot distinguish primes.",
       "route": "Bilinear test sum a_{dk} lambda(d)lambda(k) with strict domination; or independent two-form theorem for genuine Lambda coefficients. Source: strong_goldbach_research.md blocker 3.",
       "assigned_to": null,
-      "note": "Astra Wave 6 Strike 2B (B012_W6_GL2_DETERMINANT_STRIKE.md, parent re-verified 41 local-density cases in 0.046s): proved under prime EH that s_N^2-o(1) <= o_N <= 2*s_N+o(1) uniformly in even N, so normalized off-diagonal o_N < 4 is strictly equivalent to s_N < 2 and optimized cofactor sieve squares have infimum exactly 4; proved on the 4-prime determinant q2*p1 - q1*p2 = N(q2-q1) that h*q1^(-1) = -N (mod q2), so the direct Poisson phase loses its inverse dependence on q1 and collapses the GL_2 spectral twist back to three correlated prime weights. Open across unconditional, Selberg (theta2=0), and GL_2 Grand RH."
+      "note": "Astra Wave 6 Strike 2B (B012_W6_GL2_DETERMINANT_STRIKE.md, parent re-verified 41 local-density cases in 0.046s): proved under prime EH that s_N^2-o(1) <= o_N <= 2*s_N+o(1) uniformly in even N, so normalized off-diagonal o_N < 4 is strictly equivalent to s_N < 2 and optimized cofactor sieve squares have infimum exactly 4; proved on the 4-prime determinant q2*p1 - q1*p2 = N(q2-q1) that h*q1^(-1) = -N (mod q2), so the direct Poisson phase loses its inverse dependence on q1 and collapses the GL_2 spectral twist back to three correlated prime weights. Open across unconditional, Selberg (theta2=0), and GL_2 Grand RH. W39\u2013W50. The clipped-row singleton, reduced-slope divisor fibers, fixed ordinary differences and shared-cofactor spacing have exact strict verdicts. At (3/5,3/5) one may remove n^(3/5\u2212\u03b4) prescribed ordinary differences; throughout the kite, a shared divisor \u2265R of the two right remainders costs n^o(1)/R. High-slope M\u00f6bius cancellation with the true multiplicities remains open. See attack/audit/W39_W51_HANDOFF.md."
     },
     {
       "id": "B-013",
@@ -157,7 +157,7 @@
       "why": "A random half of each \u00b1orbit has (1_D*1_D)(0)=0 while all nonzero Fourier coefficients are O(sqrt(M log M)) \u2014 density + small coefficients do not force the reflection center.",
       "route": "Positivity/average over multiple centers, or kernel with controlled signed energy; ternary has an extra Fourier factor. Source: strong_goldbach_research.md blocker 4.",
       "assigned_to": null,
-      "note": "Astra Wave 1 (B013_REFLECTION_HOLE_ATTACK.md): sharp Hoeffding bound sqrt(1+(M/2)log M) derived for all even M>=4; hole32 peak=5.648543; largest-conductor holes (2^k, 2p^2 incl. p=3) verified on 16 moduli with exact E-O=-g^2; U16 micro-lemma compiled in Lean v4.16.0; fiber surplus test fails for all 2p^2 with p>1190."
+      "note": "Astra Wave 1 (B013_REFLECTION_HOLE_ATTACK.md): sharp Hoeffding bound sqrt(1+(M/2)log M) derived for all even M>=4; hole32 peak=5.648543; largest-conductor holes (2^k, 2p^2 incl. p=3) verified on 16 moduli with exact E-O=-g^2; U16 micro-lemma compiled in Lean v4.16.0; fiber surplus test fails for all 2p^2 with p>1190. W41\u2013W51. Finite Fourier, absolute CRT and reduced-conductor estimates passed strict checking. A paper deduction using Pascadi gives o(n) for the coprime sharp Fourier range 1\u2264|h|\u2264n^t, t<11/250 across the kite and t<7/125 at its balanced corner. The full primitive frequency shell and recombined signed discrepancy remain open. See attack/audit/W39_W51_HANDOFF.md."
     },
     {
       "id": "B-014",

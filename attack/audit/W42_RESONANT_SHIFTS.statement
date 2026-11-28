@@ -1,0 +1,7 @@
+∀ (p : Nat) [Fact (Nat.Prime p)], p ≠ 2 →
+  (∀ h : ZMod p, h ≠ 0 →
+    Finset.univ.sum (fun x : ZMod p =>
+      quadraticChar (ZMod p) x * quadraticChar (ZMod p) (x+h)) = -1) ∧
+  (∀ t u y z : ZMod p, u ≠ 0 → z ≠ 0 → u*y = t*z →
+    quadraticChar (ZMod p) y * quadraticChar (ZMod p) z =
+    quadraticChar (ZMod p) (t*u))

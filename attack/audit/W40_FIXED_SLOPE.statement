@@ -1,0 +1,5 @@
+∀ (n x a t u : Nat) (S : Finset (Nat × Nat × Nat)),
+  a*x < n → 0 < t →
+  (∀ q ∈ S, 0 < q.1 ∧ q.1 ∣ n-a*x ∧
+    u*a*q.2.2 = t*q.1*q.2.1 ∧ ∃ z : Nat, q.2.1*x + q.2.2*z = n) →
+  S.card ≤ (n-a*x).divisors.sum (fun b => (t*b*n).divisors.card)

@@ -1,0 +1,6 @@
+∀ (n x a t E : Nat) (S : Finset (Nat × Nat × Nat)),
+  0 < x → a*x < n → 0 < t →
+  (∀ v ∈ S, 0 < v.1 ∧ v.1 ∣ n-a*x ∧ v.2.2 ≤ 2*E ∧
+    ∃ c u : Nat, n = c*x + v.2.1*v.2.2 ∧ u*a*v.2.1 = t*v.1*c) →
+  S.card ≤ (n-a*x).divisors.sum (fun b =>
+    (t*b*n).divisors.card * (2*E / (x / Nat.gcd x n) + 1))

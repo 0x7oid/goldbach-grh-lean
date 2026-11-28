@@ -1,0 +1,6 @@
+∀ (q : Nat) (ζ : Complex) (freq : Finset Nat) (coeff : Nat → Complex)
+  (g : Nat → Real) (c : Real), 0 < q → IsPrimitiveRoot ζ q →
+  (∀ h ∈ freq, 0 < h ∧ h < q) →
+  (∀ j < q, (g j : Complex) = (c : Complex) +
+    freq.sum (fun h => coeff h * (ζ ^ h) ^ j)) →
+  (∀ j < q, 0 ≤ g j) → 1 ≤ g 0 → 1 ≤ (q : Real) * c

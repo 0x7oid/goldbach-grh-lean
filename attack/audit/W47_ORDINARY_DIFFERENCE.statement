@@ -1,0 +1,7 @@
+∀ (n b d h E : Nat) (S : Finset (Nat × Nat)),
+  let M := ((n : Int)*b - (n : Int)*d - (b : Int)*d*h).natAbs
+  let period := fun x : Nat => Nat.lcm (x / Nat.gcd x b) (x / Nat.gcd x d)
+  M ≠ 0 →
+  (∀ v ∈ S, 0 < v.1 ∧ v.2 ≤ 2*E ∧ ∃ a c : Nat,
+    n = a*v.1 + b*v.2 ∧ n = c*v.1 + d*(v.2+h)) →
+  S.card ≤ M.divisors.sum (fun x => 2*E / period x + 1)

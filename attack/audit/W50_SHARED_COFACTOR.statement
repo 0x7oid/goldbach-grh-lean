@@ -1,0 +1,3 @@
+∀ (n x a K g : Nat) (C : Finset Nat), 0 < g → a*x ≤ n → g ∣ n-a*x →
+  (∀ c ∈ C, a < c ∧ c ≤ K ∧ c*x ≤ n ∧ g ∣ n-c*x) →
+  C.card ≤ K / (g / Nat.gcd g x) ∧ Nat.gcd g x ∣ Nat.gcd x n

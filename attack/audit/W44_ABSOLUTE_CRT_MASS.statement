@@ -1,0 +1,7 @@
+(∀ (S : Finset (Nat × Nat)) (hit : Nat × Nat → Bool) (w d : Nat × Nat → Real),
+  (∀ v ∈ S, 0 ≤ d v ∧ d v ≤ 1/2) →
+  S.sum (fun v => |w v| * d v) ≤
+    S.sum (fun v => |w v * ((if hit v then 1 else 0) - d v)|)) ∧
+(∀ (n k l D : Nat) (S : Finset (Nat × Nat)), 0 < l →
+  (∀ v ∈ S, D < v.1 ∧ v.1 ≤ 2*D ∧ k*v.1 + l*v.2 = n) →
+  S.card ≤ D / (l / Nat.gcd l k) + 1)

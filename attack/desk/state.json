@@ -1,4 +1,122 @@
 {
   "leases": [],
-  "submissions": []
+  "submissions": [
+    {
+      "submission_id": "745c8be1979d458f99e620a07a5f27f4",
+      "lease_id": "e24daa4d226a42a9999c2930bbd18ff2",
+      "blocker_id": "B-012",
+      "holder": "codex-w39",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/ClippedCofactorRows.lean",
+      "sha256": "0803c9d18e52feb154f58cc2ff228d3744a1bcfa245323408448c07ecc4df8c9",
+      "created": "2026-11-28T16:32:40Z"
+    },
+    {
+      "submission_id": "0242475e4dc94241a130ee31669d8d2d",
+      "lease_id": "e6181a2f6d464ea99c2f90b59a543323",
+      "blocker_id": "B-012",
+      "holder": "codex-w40",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/CofactorSlopeFiber.lean",
+      "sha256": "e452cfa37b230d3827ee2592d83c21f8dea14ff38767aaf4469de28e263e0201",
+      "created": "2026-11-28T16:41:13Z"
+    },
+    {
+      "submission_id": "b038fda5206a431e952429ca9cc141e3",
+      "lease_id": "aea1c488c5174ce98032452893235e95",
+      "blocker_id": "B-013",
+      "holder": "codex-w41",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/FareyGridMajorant.lean",
+      "sha256": "f7f49bb0019de6b14e43dfc8025547932fc89a9ca5c427ec7c43fcd73a7ed52e",
+      "created": "2026-11-28T16:41:14Z"
+    },
+    {
+      "submission_id": "e23c5a74979443749c95d116eab5c7e2",
+      "lease_id": "90deeed619ca41ce829275229c017caf",
+      "blocker_id": "B-012",
+      "holder": "codex-w42",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/CofactorResonantShifts.lean",
+      "sha256": "d2b5081db373cf4e7367a59bf6deb59529f980b6adcf7b2f151a3dda4075ecb1",
+      "created": "2026-11-28T16:46:57Z"
+    },
+    {
+      "submission_id": "912d33149f2d43d097e967519ec79342",
+      "lease_id": "c4e76d50a03c48b999d7ec6260f04b5b",
+      "blocker_id": "B-012",
+      "holder": "codex-w43",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/CofactorNumeratorFiber.lean",
+      "sha256": "23ca1ee07a83b278fb105d0a1baf239a6e67660dcf704941786d43127dc069a3",
+      "created": "2026-11-28T16:53:40Z"
+    },
+    {
+      "submission_id": "524b9fdd214b4fe3bdac876c200dc3e5",
+      "lease_id": "fda583b90f1a4f99a539266e61e9ebf9",
+      "blocker_id": "B-013",
+      "holder": "codex-w44",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/AbsoluteCrtMass.lean",
+      "sha256": "d5ed9777ed0f131665e9c297b11577f282fbf1def17c4adcc85ae42e460e7595",
+      "created": "2026-11-28T17:07:08Z"
+    },
+    {
+      "submission_id": "fc36f42af7c644cfa1d41f2226d6a3b8",
+      "lease_id": "bf229a19bd344783a81e6f63b832e8b6",
+      "blocker_id": "B-013",
+      "holder": "codex-w45",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/FareyOddCharacters.lean",
+      "sha256": "f07ead7bd5732707b2a6300fe2b103d46e6ee8abc0364fa94c9f451829a00b3a",
+      "created": "2026-11-28T17:11:16Z"
+    },
+    {
+      "submission_id": "c2e60176950647568aa5ee34a6cf60ae",
+      "lease_id": "6ee1830ad0da4d2cb01a2bf8dc7d723a",
+      "blocker_id": "B-013",
+      "holder": "codex-w46",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/ReciprocalBand.lean",
+      "sha256": "f0938a5cb41e69e4f6d5b39b9e3f718ef6f5f177939b81bdcb4a36c77632018e",
+      "created": "2026-11-28T17:20:05Z"
+    },
+    {
+      "submission_id": "00854e63e1b34f9095ce67f93b78e5c0",
+      "lease_id": "ff140137cd5343d7bfdd6d815c1a6420",
+      "blocker_id": "B-012",
+      "holder": "codex-w47",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/CofactorOrdinaryDifference.lean",
+      "sha256": "893ea0edf5a0465312c1e43c04f6f4ec863083a183550204cc7056f6f39610b6",
+      "created": "2026-11-28T17:20:05Z"
+    },
+    {
+      "submission_id": "bd67ce3b4a3b450394d09156eb237c3b",
+      "lease_id": "fab21b03ced94f5397fbcb942c5617c1",
+      "blocker_id": "B-013",
+      "holder": "codex-w49",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/LowSpectralFrequencies.lean",
+      "sha256": "a9086c075abbf40ed3029166dfd19f386d7d5e8ea99d7d5281fc3f68a185b1d3",
+      "created": "2026-11-28T17:25:25Z"
+    },
+    {
+      "submission_id": "cd158c15e8004baab092b86ad5b645b2",
+      "lease_id": "15549741a4f14988b83b73eeef103da2",
+      "blocker_id": "B-013",
+      "holder": "codex-w51",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/CoupledSpectralKite.lean",
+      "sha256": "e53e95e1e6b6cb5805cd96289a33fc22320dd4f9e254b4b7a4dea41cf83143c7",
+      "created": "2026-11-28T17:38:37Z"
+    },
+    {
+      "submission_id": "5f445333075545e98677f27ea9930478",
+      "lease_id": "8c6f968c3fe84b358548fa94c8848a5c",
+      "blocker_id": "B-013",
+      "holder": "codex-w48",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/ReducedKloosterman.lean",
+      "sha256": "b45c89aee05ceeb06717ba42d3d00dad2a616e9826bc81f85e66a5ebf2269d96",
+      "created": "2026-11-28T17:40:22Z"
+    },
+    {
+      "submission_id": "5418c8fa7e9b4f33a847ae1212ded9a5",
+      "lease_id": "6fec71efbaf848fdbb70c8806671c795",
+      "blocker_id": "B-012",
+      "holder": "codex-w50",
+      "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/SharedCofactor.lean",
+      "sha256": "708a76acb00a9dfa4373f132f36b9fe106d7d9596f1c381011843aaf2b969ae6",
+      "created": "2026-11-28T17:41:46Z"
+    }
+  ]
 }

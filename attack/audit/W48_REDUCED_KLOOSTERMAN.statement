@@ -1,0 +1,7 @@
+(∀ (N D R : Nat) (S : Finset Nat), 0 < N → 0 < R →
+  (∀ q ∈ S, 0 < q ∧ q ≤ 2*D ∧ R ≤ Nat.gcd q N) →
+  S.card ≤ N.divisors.card * (2*D/R)) ∧
+(∀ (s : Nat) [NeZero s] (A B : ZMod s → Complex),
+  ‖Finset.univ.sum (fun x => A x * Finset.univ.sum
+    (fun y => B y * ZMod.stdAddChar (x*y)))‖^2 ≤
+  s * (Finset.univ.sum (fun x => ‖A x‖^2)) * (Finset.univ.sum (fun y => ‖B y‖^2)))

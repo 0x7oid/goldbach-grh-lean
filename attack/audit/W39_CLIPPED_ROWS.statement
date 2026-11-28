@@ -1,0 +1,9 @@
+(∀ (p k x y z : Nat), 3 < p → 0 < k →
+  ((p - 1 < x ∧ x ≤ 2*p - 2 ∧
+    2*p - 1 < y ∧ y ≤ 4*p - 2 ∧ 2*p - 1 < z ∧ z ≤ 4*p - 2 ∧
+    k*(2*x + y) = k*(5*p) ∧ k*(3*x + z) = k*(5*p)) ↔
+   (x = p ∧ y = 3*p ∧ z = 2*p))) ∧
+(∀ (rows : List (List Nat)) (cut weight : Nat),
+  (∀ row ∈ rows, ∀ w ∈ row, w ≤ weight) →
+  ((rows.filter (fun row => row.length ≤ cut)).map List.sum).sum ≤
+    rows.length * (cut * weight))

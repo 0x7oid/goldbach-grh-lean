@@ -1,14 +1,15 @@
-> **Coordinated attack framework (2026-11-28, Waves 0–38).** A local, verifier-first attack system lives in
+> **Coordinated attack framework (2026-11-28, Waves 0–51).** A local, verifier-first attack system lives in
 > [`attack/`](attack/) with the binding agent protocol at [`AGENTS.md`](AGENTS.md): a claim/blocker
-> map, a lease desk, a kernel-checker (including a vendored Apache-2.0 checker with attribution),
+> map, a lease desk, a kernel-checker (including a vendored Apache-2.0 checker with attribution and
+> Goldbach strict-check adapter [`attack/checker/goldbach_adapter.py`](attack/checker/goldbach_adapter.py)),
 > arXiv news monitoring, a dashboard, and a failure log. **Pointwise Strong (Binary) Goldbach remains
-> OPEN** (including under ERH, ordinary prime EH, and $\mathrm{GL}_2$ Grand RH). As of Wave 38, the
-> map records **54 checked claims** (out of 60), **6 resolved blockers**, **11 open blockers** (GitHub
-> issues `#2`–`#12`), and **32 kernel-checked Lean 4 files across Waves 7–38 (`307` public theorems/lemmas
-> + `51` private helpers = `358` verified declarations, zero `sorry`, zero `native_decide`, standard
-> axioms `[propext, Classical.choice, Quot.sound]` only)**. See [`attack/map/claims.json`](attack/map/claims.json),
-> [`attack/map/blockers.json`](attack/map/blockers.json), and [`attack/failures.md`](attack/failures.md)
-> for the exact state.
+> OPEN** (including under ERH, ordinary prime EH, and $\mathrm{GL}_2$ Grand RH). As of Wave 51, the
+> map records **67 checked claims** (out of 73), **6 resolved blockers**, **11 open blockers** (GitHub
+> issues `#2`–`#12`), and **45 kernel-checked Lean 4 files across Waves 7–51 (`322` public theorems/lemmas
+> + `57` private helpers = `379` verified declarations, zero `sorry`, zero `native_decide`, standard
+> axioms `[propext, Classical.choice, Quot.sound]` only)**. See [`attack/audit/W39_W51_HANDOFF.md`](attack/audit/W39_W51_HANDOFF.md),
+> [`attack/map/claims.json`](attack/map/claims.json), [`attack/map/blockers.json`](attack/map/blockers.json),
+> and [`attack/failures.md`](attack/failures.md) for the exact state.
 
 # goldbach-grh-lean
 
@@ -31,7 +32,7 @@ Only `propext`, `Classical.choice`, and `Quot.sound` — **no custom axioms**:
   - `prime_of_lucas_trace` (soundness of flat-trace Pratt primality certificates from Mathlib, plus 5 ladder rungs kernel-replayed in `1.48s`),
   - `threshold_inequality` (explicit analytic threshold over $\mathbb{R}$ for $N \ge 10^{22}$),
   - `BinaryExceptionalCore` (Finset Chebyshev/Markov inequalities, dyadic geometric summation, and asymptotic density-1 reduction).
-- **54 checked claims in [`attack/map/claims.json`](attack/map/claims.json):** includes H1 major-arc rational certificates, dyadic/prime-power bounds, 8 Wave 1–2 Lean `v4.16.0` micro-lemmas, and **32 complete Lean 4.33.1 formalization files across Waves 7–38** (all verified with zero `sorry`, zero `native_decide`, and `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`):
+- **67 checked claims in [`attack/map/claims.json`](attack/map/claims.json):** includes H1 major-arc rational certificates, dyadic/prime-power bounds, 8 Wave 1–2 Lean `v4.16.0` micro-lemmas, and **45 complete Lean 4 formalization files across Waves 7–51** (all verified with zero `sorry`, zero `native_decide`, and `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`; Waves 39–51 also passed strict statement-digest kernel replay via [`attack/checker/strict_check.py`](attack/checker/strict_check.py) + 3-model numerical checks in [`attack/src/`](attack/src/)):
 
 | Wave | File | Verified Decls | Key Proven Theorems & Lemmas |
 |---|---|---:|---|
@@ -67,8 +68,21 @@ Only `propext`, `Classical.choice`, and `Quot.sound` — **no custom axioms**:
 | W36 | [`FareyAliasingSharpBound.lean`](attack/lean/Goldbach/FareyAliasingSharpBound.lean) | 5 (+8) | `geomExpSum_norm_le_inv_two_distToInt`, `farey_diff_fiber_card_le_gcd`, `sum_inv_two_min_mod_le_harmonic`, `farey_pair_geom_sum_bound`, `offDiagFareyForm_sharp_bound` |
 | W37 | [`CotangentHilbertGoldbach.lean`](attack/lean/Goldbach/CotangentHilbertGoldbach.lean) | 4 (+11) | `symmetrized_geom_kernel_eq_cot`, `offDiagFareyForm_re_eq_cotangent_hilbert`, `sin_cot_sum_eq_sawtooth_exact`, `eisenstein_cotangent_sum_exact` |
 | W38 | [`PureIntegerGoldbachSawtooth.lean`](attack/lean/Goldbach/PureIntegerGoldbachSawtooth.lean) | 6 (+1) | `crt_main_term_eq_ramanujan_diagonal`, `mod_count_exact_and_discrepancy_lt_one`, `crtDiscrepancy_abs_lt_one`, `pure_integer_goldbach_crt_ramanujan_identity`, `pure_integer_goldbach_error_le_l1_sq`, `puresquare_crt_count_zero_or_one` |
+| W39 | [`ClippedCofactorRows.lean`](attack/lean/Goldbach/ClippedCofactorRows.lean) | 3 | `clipped_row_singleton`, `short_row_mass_le`, `Goldbach.ClippedCofactorRows` (singleton clipped row at period 1 + short-row unsigned bound) |
+| W40 | [`CofactorSlopeFiber.lean`](attack/lean/Goldbach/CofactorSlopeFiber.lean) | 1 | `Goldbach.CofactorSlopeFiber` (fixed-slope cofactor fiber count bound) |
+| W41 | [`FareyGridMajorant.lean`](attack/lean/Goldbach/FareyGridMajorant.lean) | 1 | `Goldbach.FareyGridMajorant` (degree-$H$ nonnegative Fourier majorant constant-term cost $\ge 1/(H+1)$) |
+| W42 | [`CofactorResonantShifts.lean`](attack/lean/Goldbach/CofactorResonantShifts.lean) | 1 | `Goldbach.CofactorResonantShifts` (quadratic-character $n=2p$ resonant shift saturation, exact normalized loss $p/2$) |
+| W43 | [`CofactorNumeratorFiber.lean`](attack/lean/Goldbach/CofactorNumeratorFiber.lean) | 1 (+1) | `Goldbach.CofactorNumeratorFiber` (single reduced-slope coordinate removal up to $n^{2/5-\delta}$ at $(3/5,3/5)$) |
+| W44 | [`AbsoluteCrtMass.lean`](attack/lean/Goldbach/AbsoluteCrtMass.lean) | 1 | `Goldbach.AbsoluteCrtMass` (absolute CRT rounding mass lower bound $\gg n\log D_1\log D_2$ on coprime squarefree pairs) |
+| W45 | [`FareyOddCharacters.lean`](attack/lean/Goldbach/FareyOddCharacters.lean) | 1 | `Goldbach.FareyOddCharacters` (only odd characters survive on prime $p$; local signed pairing norm $(p-1)^2/2$) |
+| W46 | [`ReciprocalBand.lean`](attack/lean/Goldbach/ReciprocalBand.lean) | 1 (+1) | `Goldbach.ReciprocalBand` (distinct-prime mass on terminal reciprocal band $(n/(h+1), n/h]$ is $-n\log^2(1+1/h)+o(n)$) |
+| W47 | [`CofactorOrdinaryDifference.lean`](attack/lean/Goldbach/CofactorOrdinaryDifference.lean) | 1 (+1) | `Goldbach.CofactorOrdinaryDifference` (fixed-difference encoding removes any prescribed $n^{3/5-\delta}$ ordinary differences at $(3/5,3/5)$) |
+| W48 | [`ReducedKloosterman.lean`](attack/lean/Goldbach/ReducedKloosterman.lean) | 1 (+2) | `Goldbach.ReducedKloosterman` (divisor incidence + cyclic bilinear norm; $\gcd(q,nh)\ge n^{2/15+\delta}$ power saving on factored weights) |
+| W49 | [`LowSpectralFrequencies.lean`](attack/lean/Goldbach/LowSpectralFrequencies.lean) | 1 | `Goldbach.LowSpectralFrequencies` (low-frequency spectral cutoff optimization for Pascadi on sharp CRT kernel) |
+| W50 | [`SharedCofactor.lean`](attack/lean/Goldbach/SharedCofactor.lean) | 1 | `Goldbach.SharedCofactor` (shared right-remainder divisor $\ge R$ across the whole kite has normalized mass $\le n^{o(1)}/R$) |
+| W51 | [`CoupledSpectralKite.lean`](attack/lean/Goldbach/CoupledSpectralKite.lean) | 1 (+1) | `Goldbach.CoupledSpectralKite` (coupled Pascadi optimization: power saving on $1\le |h|\le n^t$ for $t<11/250$ across the kite and $t<7/125$ at $(3/5,3/5)$, unconditional on Selberg/ERH) |
 
-  *(Counts show `public (+private)` declarations; total across Waves 7–38: **307 public + 51 private = 358 verified declarations**, with paired audit docs [`attack/audit/B013_W7_*`](attack/audit/) through [`attack/audit/B013_W38_PURE_INTEGER_GOLDBACH_SAWTOOTH.md`](attack/audit/B013_W38_PURE_INTEGER_GOLDBACH_SAWTOOTH.md).)*
+  *(Counts show `public (+private)` declarations; total across Waves 7–51: **322 public + 57 private = 379 verified declarations**, with paired audit docs [`attack/audit/B013_W7_*`](attack/audit/) through [`attack/audit/B013_W51_COUPLED_SPECTRAL_KITE.md`](attack/audit/B013_W51_COUPLED_SPECTRAL_KITE.md) and summary [`attack/audit/W39_W51_HANDOFF.md`](attack/audit/W39_W51_HANDOFF.md).)*
 
 ### 2. Machine-Checked Conditional Theorems in Lean 4 (`v4.16.0`, zero `sorry`, explicit axioms)
 - **`weak_goldbach_theorem`** (`lean/WeakGoldbach/Main.lean`): every odd $N \ge 7$ is a sum of three primes, conditional on **7 explicit axioms** (5 analytic GRH axioms + `binaryGoldbach_4e18` + `certified_prime_ladder_1e22`).
@@ -97,11 +111,12 @@ Six distinct modern routes — including direct LaTeX source audits of late-2026
 ### What Is NOT Proved (Work Left to Solve Strong Goldbach)
 **Pointwise Strong (Binary) Goldbach for all even $N \ge 4$ remains OPEN** (including under ERH, prime EH, and $\mathrm{GL}_2$ Grand RH). Closing it requires:
 - **At least one genuinely signed / parity-breaking prime theorem** breaking one of the remaining walls:
-  - *PureSquare / Modular-Hyperbola Discrepancy (Waves 31–38):* any $o(1)$ bilinear saving in the modular-hyperbola discrepancy sum $\sum_{m_1, m_2 > M} \mu(m_1)\mu(m_2)\log(m_1)\log(m_2)\,(\mathbf{1}_{x_0 < n} - n/(m_1 m_2))$ on $[3/5, 1]^2$, **or** equivalently in Wave 31/35's 4-parameter averaged non-degenerate binary Chowla sum `OffDiag_{k₁ ≠ k₁'}` (or Wave 34's `offDiagFareyForm` on the top Farey shell $q > \sqrt{n}$), **or**
+  - *Cofactor Off-Diagonal & Distinct-Factor Kite (Waves 31–50, Issue `#9`):* signed Möbius cancellation on the **surviving high-slope, distinct-factor cofactor rows** of `OffDiag_{k₁ ≠ k₁'}` (after W39–W50 removed low-slope coordinates $\le n^{2/5-\delta}$, any prescribed $n^{3/5-\delta}$ ordinary differences, and shared right-remainder divisors $\ge n^\delta$, while W42 ruled out unrestricted shift averages via $n=2p$ quadratic-character resonance), **or**
+  - *Signed High-Frequency CRT / Full-Conductor Kloosterman (Waves 34–51, Issue `#10`):* signed bilinear cancellation across divisor classes/bands on the **high frequencies $n^{11/250} \le |h| \le n^{1/5}$** ($n^{7/125} \le |h| \le n^{1/5}$ at $(3/5,3/5)$) at **full or near-full conductor $\gcd(q, nh) < n^{2/15}$** (W41/W44 ruled out nonnegative majorants and absolute CRT bounds; W46 showed individual terminal reciprocal bands have size $\asymp n\log^2(1+1/h)$; W48/W49/W51 cleared reduced conductors and low frequencies via Pascadi), **or**
   - *Analytic (ERH):* pointwise signed lower bound $\liminf_{2\mid N\to\infty} \mathcal{P}_N^\circ > -1/3$ on ultra-low zeros $|\gamma| < 2\log\log N$ at $Q = \lfloor N^{2/3}\rfloor$, **or**
   - *Sieve / Bilinear:* signed Type II on $[N^{0.43835}, \sqrt{N}]$ (under BV), **or** $c < 2$ on one central semiprime band (under prime EH), **or** uniform $L^{-2}$ reflected-prime Möbius saving / power-saving two-form cancellation of determinant $+N$ on the BV long-divisor tail $T_D$, **or**
   - *Ratios:* strict power saving $\vartheta < 1 - 2\eta$ in $2/2$ Dirichlet $L$-function ratios uniformly over $q \mid N$.
-- **Classical analytic inputs in Lean:** PNT for $\mu$, Bombieri–Vinogradov, BFI ($4/7$), and Maynard II ($3/5$) remain external analytic hypotheses in `StrongGoldbachMaster.lean` and have not been formalized from scratch in Mathlib.
+- **External analytic inputs in Lean:** PNT for $\mu$, Bombieri–Vinogradov, BFI ($4/7$), Maynard II ($3/5$), and Pascadi's spectral estimate (`arXiv:2611.34917`, used in W49/W51) remain external analytic inputs and have not been formalized from scratch in Mathlib.
 - **Effective onset & computational bridge (`B-007`):** explicit constants establishing $N_0 \le 4\times 10^{18}$ (or bridging $[4\times 10^{18}, N_0]$) plus independent machine-checked verification of the finite range.
 - **Engineering / Lean hygiene (non-blocking for math, valuable for formal ground):** upstreaming the Wave 1–3 Lean `v4.16.0` micro-lemmas and `BinaryGoldbachUpTo 50000` into `attack/lean/`, and discharging `certified_prime_ladder_1e22` in `lean/WeakGoldbach/Main.lean` (7 $\to$ 6 axioms).
 

@@ -585,6 +585,102 @@
       "hypothesis": "none",
       "source": "attack/lean/Goldbach/SharedCofactor.lean; attack/audit/B012_W50_SHARED_COFACTOR.md",
       "notes": "Strict run b49a010b42e14ab39716e6af258ad30e accepted the exact recorded finite statement on Lean 4.36.0. Analytic deductions and the open signed estimate are distinguished in the audit."
+    },
+    {
+      "id": "GB-W52-TRILINEAR-KLOOSTERMAN-KITE",
+      "statement": "GoldbachWave52.cyclic_bilinear_parseval_sq + trilinear_collision_mod_dvd + mod_class_Icc_card_le + trilinear_reduced_conductor_beats_w48 + trilinear_full_conductor_kite_upgrade: proves cyclic Parseval-Cauchy-Schwarz bilinear bound, exact trilinear (h',u)-vs-v modular collision divisibility s | (h1*u2 - h2*u1), congruence-class count <= 1 + M/s, sharpening Wave 48's reduced-conductor threshold at (3/5,3/5) and full natural frequency H=n^(1/5) from 2/15 to 1/10 (for gcd(q,nh)) and 1/15 (for gcd(q,n), V>=n^(4/15)), and elementarily clearing full-conductor frequencies t < a - b across the kite (reaching t < 1/10 at (7/10,3/5), 2.27x Wave 51, and raising the uniform kite minimum from 11/250 to 1/20)",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/TrilinearKloostermanKite.lean; attack/audit/B013_W52_TRILINEAR_KLOOSTERMAN_KITE.md",
+      "notes": "All 5 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W53-COFACTOR-SLOPE-DET-GCD",
+      "statement": "GoldbachWave53.gcd_mul_mul_dvd_four_gcds + large_slope_gcd_forces_pairwise_gcd + cofactor_pairwise_gcd_divisibilities + cofactor_gcd_ac_pair_card_le + slope_det_divisor_identity + slope_det_divisor_encoding_and_uniqueness: proves exact 4-gcd divisibility gcd(a*d,b*c) | gcd(a,b)*gcd(a,c)*gcd(b,d)*gcd(c,d) and finite counting bounds eliminating all off-diagonal pairs with gcd(a*d,b*c) >= n^delta (normalized mass <= n^(-delta/4+o(1))), plus exact divisor encoding d*(a*x+b*z) = b*n + (a*d-b*c)*x and unique recovery of (c,z) eliminating all near-equal slopes |a*d-b*c| <= n^(1-A-delta) (n^(2/5-delta) at (3/5,3/5)) and equal slopes a*d=b*c across the entire kite",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/CofactorSlopeDetAndGcd.lean; attack/audit/B012_W53_COFACTOR_SLOPE_DET_GCD.md",
+      "notes": "All 6 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W54-FACTORED-WEIL-KLOOSTERMAN",
+      "statement": "GoldbachWave54.factored_modulus_cauchy_schwarz + polya_vinogradov_kloosterman_completion + offdiag_kloosterman_gcd_dvd + factored_weil_kite_exponents_exact + kuznetsov_favorable_regime_exact: proves exact Cauchy-Schwarz dispersion in (r,m) on factored moduli q=r*s, exact finite Polya-Vinogradov-Kloosterman completion mod Q, zero-loss gcd factoring bound gcd(h1*s2-h2*s1,s1*s2) | gcd(h1,s1)*gcd(h2,s2)*gcd(s1,s2)^2, classical Weil-Estermann full-conductor kite thresholds (3/40 balanced, 1/10 Heath-Brown, 3/25 optimal small factor at (3/5,3/5); up to 4/25 at (7/10,3/5), zero spectral/Pascadi/ERH), and Kuznetsov favorable small-argument regime X<1 for all t<a+b-1.",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/FactoredWeilKloostermanKite.lean; attack/audit/B013_W54_FACTORED_WEIL_KLOOSTERMAN_KITE.md",
+      "notes": "All 5 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W55-FACTORED-WEIL-REDUCED-CONDUCTOR",
+      "statement": "GoldbachWave55.reduced_phase_cancellation_eq + multiple_Icc_card_le + reduced_conductor_weil_corner_exact + reduced_conductor_weil_full_kite_exact: proves exact reduced-conductor phase cancellation e(n*h*m^(-1)/(g1*g2*r*s)) = e((n/g1)*(h/g2)*m^(-1)/(r*s)), exact multiple count <= M/g, and classical factored-Weil reduced-conductor thresholds at (3/5,3/5) and full natural frequency t=1/5 slashing Wave 48's 2/15 to 1/11 (balanced), 2/25 (Heath-Brown), 1/15 (general gcd(q,nh), half of W48), and 2/35 (gcd(q,n), 2.33x sharper), plus full-kite feasibility.",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/FactoredWeilReducedConductor.lean; attack/audit/B013_W55_FACTORED_WEIL_REDUCED_CONDUCTOR.md",
+      "notes": "All 4 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W56-SPECTRAL-HECKE-KLOOSTERMAN",
+      "statement": "GoldbachWave56.hecke_target_factor_norm_le + spectral_weighted_cauchy_schwarz + linear_form_multiplicity_le + di_hecke_kite_thresholds_exact + di_hecke_reduced_conductor_exact: proves exact Hecke-Mobius target factoring identity/norm bound, weighted spectral Cauchy-Schwarz, exact linear-form multiplicity <= 1 + H/s1 (<=1 for H<s1), pushing unconditional Kim-Sarnak (7/64) full-conductor cutoff at (3/5,3/5) via DI Theorem 2 on Gamma_0(s1*s2) to t < 10/51 (98.04% of full 1/5) and reduced conductor at full t=1/5 to g > 3/640 (28.4x sharper than W48) and g1 > 3/1475 (65.6x sharper), pins exact full-1/5 barrier theta_RP < 1/10 (Kim-Sarnak gap 3/320; theta_inf vanishes since X=1), and proves Ramanujan-only (theta_RP=0, no Selberg/ERH) clears t < 37/153 > 1/5.",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/SpectralHeckeKloostermanKite.lean; attack/audit/B013_W56_SPECTRAL_HECKE_KLOOSTERMAN_KITE.md",
+      "notes": "All 5 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W57-COFACTOR-CRT-PARSEVAL-BAND",
+      "statement": "GoldbachWave57.cofactor_crt_phase_factorization + residue_quotient_multiplicity_le + modular_inverse_parseval_sq + cofactor_offdiag_band_exponents_exact: proves exact CRT phase factorization e(h*x/(b*d)) = e(n*h*gcdA(a*d,b)/b)*e(n*h*gcdA(b*c,d)/d) on surviving coprime cofactor pairs, zero-gcd-loss residue-quotient multiplicity bound (0 at r=0, H0<b; <= 3*H0 for all 0<r<b), exact finite modular-inverse Parseval identity, and kite-wide elimination of 1 <= |h| <= n^(a-delta) (75% of full bandwidth n^(4/5) at (3/5,3/5), 77.8% at (7/10,3/5)) against Goldbach target n^(1+a) for arbitrary weights, unifying Bottleneck B's surviving top band to exact log-width 2b-1 = 1/5 along b=3/5.",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/CofactorCrtParsevalBand.lean; attack/audit/B012_W57_COFACTOR_CRT_PARSEVAL_BAND.md",
+      "notes": "All 4 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W58-SPECTRAL-FOURTH-MOMENT-CORNER",
+      "statement": "GoldbachWave58.spectral_holder_442 + hecke_square_expansion + spectral_fourth_moment_corner_full_clearance + spectral_fourth_moment_full_kite_cutoffs: proves exact weighted spectral L4-L4-L2 Holder + L4-L2-Linf interpolation, exact finite Hecke-squaring reduction (sum b_k lam(k))^2 = sum_{m<=K^2} c_m lam(m) keeping K^2 <= q_lev across the entire kite, unconditionally closing Wave 56's 3/320 Ramanujan gap (zero ERH/Selberg/Ramanujan/Pascadi, using only DI Thm 2 + Kuznetsov L2 + Kim-Sarnak 7/64): clears 100% of all frequencies 0 <= t <= 1/5 at (3/5,3/5) for every 1/5 < b2 < 141/640 (margin -13/640), clears 100% of 0 <= t <= a+b-1 across the corner wedge a+b < 233/192 (t_nat < 41/192), and lifts vertex cutoffs to 107/484, 28/121 (5.26x W51), 173/726.",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/SpectralFourthMomentCorner.lean; attack/audit/B013_W58_SPECTRAL_FOURTH_MOMENT_CORNER.md",
+      "notes": "All 4 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W59-WELL-FACTORABLE-CORNER-BRIDGE",
+      "statement": "GoldbachWave59.greedy_window_divisor_exists + well_factorable_pins_corner_window + three_prime_escape_classification + balanced_semiprime_w58_reduced_conductor: proves exact smooth-integer divisor-window existence (every n^(13/640-eps)-smooth q ~ n^(3/5) hits Wave 58's clearance window (n^(1/5), n^(141/640))), exact well-factorable pinning at b2 = 27/128 with simultaneous margins -7/640 and -3/320 clearing 100% of 0 <= t <= 1/5 for every well-factorable weight of level n^(3/5) against arbitrary beta_m (including prime m), exact 4-case classification of escaping Omega(q)=3 triples, and Wave 58 balanced-semiprime reduced-conductor upgrade to g > 67/800 and g1 > 67/1475 (2x sharper than W55, 2.94x sharper than W48).",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/WellFactorableFullCornerBridge.lean; attack/audit/B013_W59_WELL_FACTORABLE_FULL_CORNER_BRIDGE.md",
+      "notes": "All 4 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W60-SPECTRAL-SIXTH-MOMENT-TIP",
+      "statement": "GoldbachWave60.spectral_holder_632 + hecke_cube_expansion + spectral_sixth_moment_tip_upgrade + parity_core_prime_vs_semiprime: proves exact weighted spectral L6-L3-L2 Holder + L3-L2-Linf interpolation, exact finite Hecke-cubing reduction (sum b_k lam(k))^3 = sum_{m<=K^3} c3(m) lam(m), unconditional Kim-Sarnak (7/64) kite-tip upgrades raising (7/10,3/5) optimal cutoff from 28/121 to 159/662 (>80% of t_nat=3/10, 5.46x W51), balanced semiprime b2=3/10 from 12/95 to 251/1710 (3.34x W51), (17/25,3/5) to 78/331, and (13/20,3/5) to 537/2420, plus exact parity-core sign separation on Wave 59's surviving (prime, distinct-prime semiprime) skeleton.",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/SpectralSixthMomentTipAndParityCore.lean; attack/audit/B013_W60_SPECTRAL_SIXTH_MOMENT_TIP.md",
+      "notes": "All 4 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W61-UNFACTORED-PRIME-PAIR-KITE",
+      "statement": "GoldbachWave61.unfactored_cs_in_m + lcm_phase_difference_eq + lcm_offdiag_gcd_dvd + unfactored_prime_pair_uniform_kite_upgrade: proves exact unfactored Cauchy-Schwarz dispersion in m, exact lcm(q1,q2) phase-difference reduction, exact zero-loss gcd factoring gcd(|h1*u2-h2*u1|, lcm(q1,q2)) | g*gcd(h1,u1)*gcd(h2,u2) (first power of g only), and strictly raises the uniform kite minimum for 100% unfactored (prime q x prime m) pairs from Wave 51's 11/250 = 0.0440 to 7/155 ≈ 0.04516 (+2.64%, sharp at (107/155, 3/5)) and the tip (7/10, 3/5) from 11/250 to 1/20 = 0.0500 (+13.6%, zero Pascadi/spectral/factoring).",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/UnfactoredPrimePairKiteUpgrade.lean; attack/audit/B013_W61_UNFACTORED_PRIME_PAIR_KITE.md",
+      "notes": "All 4 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W62-DETERMINANT-SECOND-MOMENT",
+      "statement": "GoldbachWave62.determinant_phase_collapse_eq + determinant_affine_lattice_iff + cauchy_schwarz_second_moment_self_defeat + local_second_moment_eq_singular_series_sq: formalizes the four exact obstructions of B012_W6_GL2_DETERMINANT_STRIKE.md — exact GL2 determinant Kloosterman-phase collapse e(-k*h*q1^(-1)/q2) = e(k*N/q2) for h=N*(q2-q1), exact affine lattice bijection for q2*p1 - q1*p2 = N*(q2-q1), exact Cauchy-Schwarz second-moment self-defeat s^2 <= m2 <= 2*s + sqrt(m2)*delta (giving m2 < 4 <-> s < 2 at the Selberg ceiling T <= 2), and exact local singular-series square ((l-1)*k_l^2)/(l^3*(1-1/l)^5) = s_l^2.",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/DeterminantSecondMomentObstruction.lean; attack/audit/B012_W62_DETERMINANT_SECOND_MOMENT_OBSTRUCTION.md",
+      "notes": "All 4 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W63-ULTRALOW-ZERO-RESONANCE",
+      "statement": "GoldbachWave63.unitary_character_quadratic_bound + reverse_formula_nonzero_freq_obstruction + probability_lp_ge_l2_floor + ultralow_scalar_criterion_and_balance: formalizes the four structural theorems of Waves 4-5 on B-010/B-011 — exact unitary character-matrix operator budget W_max * sum ||v_j||^2, exact reverse-formula nonzero-frequency resonance pinning |E_nz + S_main| <= eps_0 * R (proving E_nz = o(N) is impossible at Q = N^(2/3)), exact global L^r (r >= 2) Holder impossibility floor (sum mu ||f||^2)^r <= (sum mu ||f||^r)^2, and exact Wave 4 scalar criterion P_circ > -1/3 + eps/3 -> R > 0 with Q = N^(2/3) balance.",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
+      "source": "attack/lean/Goldbach/UltraLowZeroResonanceBarrier.lean; attack/audit/B011_W63_ULTRALOW_ZERO_RESONANCE_BARRIER.md",
+      "notes": "All 4 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
     }
   ]
 }

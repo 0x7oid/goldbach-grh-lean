@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/claims v1",
-  "updated_at": "2026-11-28T17:41:46.819208+00:00",
+  "updated_at": "2026-11-28T20:57:46.944086+00:00",
   "claims": [
     {
       "id": "GB-BINARY",
@@ -681,6 +681,14 @@
       "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
       "source": "attack/lean/Goldbach/UltraLowZeroResonanceBarrier.lean; attack/audit/B011_W63_ULTRALOW_ZERO_RESONANCE_BARRIER.md",
       "notes": "All 4 theorems kernel-verified (exit 0, zero warnings, zero banned tokens, #print axioms strictly [propext, Classical.choice, Quot.sound]). Strong Goldbach remains OPEN."
+    },
+    {
+      "id": "GB-W64-DENOMINATOR-PAIRS",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "For fixed positive n and coprime positive b,d, the number of simultaneous affine-congruence rows with 1 ≤ x ≤ X, 0 ≤ a < Lb and 0 ≤ c < Md is at most LM X τ(gcd(n,bd)), also for arbitrary row subsets.",
+      "source": "attack/lean/Goldbach/CofactorDenominatorPairs.lean; attack/audit/W64_DENOMINATOR_PAIRS.statement; attack/audit/B012_W64_DENOMINATOR_PAIRS.md",
+      "notes": "Exact finite theorem Goldbach.CofactorDenominatorPairs; strict run 858ffa4f0d304d9586b59f140f35313a. The sparse-support asymptotic and highest-frequency estimate are paper deductions."
     }
   ]
 }

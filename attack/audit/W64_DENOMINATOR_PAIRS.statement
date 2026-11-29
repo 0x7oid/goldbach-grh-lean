@@ -1,0 +1,6 @@
+∀ (n X b d L M : Nat) (S T : Nat → Finset Nat),
+  0 < n → 0 < b → 0 < d → Nat.Coprime b d →
+  (∀ x ∈ Finset.Icc 1 X, ∀ a ∈ S x, a < L*b ∧ x*a ≡ n [MOD b]) →
+  (∀ x ∈ Finset.Icc 1 X, ∀ c ∈ T x, c < M*d ∧ x*c ≡ n [MOD d]) →
+  (Finset.Icc 1 X).sum (fun x => (S x).card * (T x).card) ≤
+    L*M*X*(Nat.gcd n (b*d)).divisors.card

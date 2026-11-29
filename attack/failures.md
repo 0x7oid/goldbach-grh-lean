@@ -130,3 +130,45 @@ The first detached strict-check job could not find Node in the user-service path
 The first independent Wave 48 replay after supplying Node exhausted host memory while holding two overlapping Lean environments. The user service reported an OOM kill, with a 3.2 GiB memory peak and a 1.4 GiB swap peak. No proof verdict was recorded from that process. For an unsplit candidate whose imports already belong to the trusted external library environment, the adapter now reads its complete compiled constants directly and feeds them to the same kernel replay. The strict rerun accepted Wave 48 in run `c7fdaeefc1d74578b1f8a9004d335925`. Larger import graphs still use the original traversal.
 
 During final ledger validation, an old scratch script named `queue.py` shadowed Python's standard module and started an unintended verification job. It was stopped before reporting a verdict. The scratch script was renamed, and the independent ledger validator ran in isolated Python mode. The type comparison was also corrected to accept both a proof term and a tactic proof after the recorded type. All 13 source and statement digests then matched their strict acceptances.
+### 2026-11-27 — strict_check vendored checker incompatible with `Goldbach` tree
+- `python3 attack/checker/strict_check.py /home/eequaled/goldbach/attack/lean/Goldbach/Parity.lean
+  <statement-file> check` first FAULTed on a relative path (`cwd=attack`, so `attack/...` was
+  resolved twice); with an absolute path it returned `REJECTED (not-a-project-module): ... is not a
+  module of PEqualNP or CheckerSuite under lean/`. The vendored `check-lean.mjs` expects a complete
+  `PEqualNP`/`CheckerSuite` + `PEqualNP.Defs` tree, committed `lean/lakefile.toml`,
+  `lean/lake-manifest.json`, `lean/lean-toolchain`, prebuilt Mathlib, and its own `checklemma`
+  verifier; `attack/vendor/pequalnp/lean/` contains only `CheckLemma.lean`, and
+  `attack/vendor/pequalnp/README.md` explicitly says not to claim it works on our tree until a run
+  is recorded. `attack/lean/` is a `Goldbach` tree. This is **not** a proof rejection.
+- A first `strict_check.py` invocation used `attack/lean/...` from repo root; Python saw the file,
+  Node (cwd `attack`) did not. Rule: `strict_check.py` needs an absolute path or a path relative to
+  `attack`, not one relative to repo root.
+- The proof itself is verified by `attack/checker/check.py file` (no banned tokens), `lake build
+  Goldbach.Parity` (kernel, v4.36.0), `#print axioms` (only `propext`, `Classical.choice`,
+  `Quot.sound`), and a scratch exact-statement `example` in `/tmp`. `attack/vendor/pequalnp/` was
+  not modified (Apache-2.0). Rule: do not claim `strict_check.py` ACCEPTED; if map status is used,
+  cite `check.py` + axiom audit + exact-statement check and record the strict-checker incompatibility;
+  keep `B-003` `open`.
+
+## 2026-11-29 — strict_check FAULT (timeout) on ParityStrictDomination re-verification
+
+- **What happened.** `python3 attack/checker/strict_check.py attack/lean/Goldbach/ParityStrictDomination.lean
+  <stmt> check` (synced upstream wrapper + `goldbach_adapter`, holder `agent`, lease
+  `e8269ec5a7a241ec8c4755afccd5fa44`, B-012) returned **STRICT VERDICT: FAULT (exit 3; run
+  5b735b3357dd4e39a3e98f7d0d9597ee)**: `node check-lean.mjs ... timed out after 1800 seconds`.
+  Harness had previously killed a first attempt (server restart); retry ran full 1800s.
+- **What DID pass (not a strict verdict, do not conflate).** `check.py file` PASS/ACCEPTED run
+  `babe66b16fb14d2d9edb38e9163908b2`; `lake build Goldbach.ParityStrictDomination` OK (18257 jobs);
+  banned-token scan clean; `#print axioms` only `[propext, Classical.choice, Quot.sound]`.
+  File is untracked, previously agent-authored, parent re-verified.
+- **Root cause (best current understanding, marked unverified).** vendored `check-lean.mjs` builds a
+  fresh `goldbach_verifier` instance in a temp dir (no prewarmed mathlib cache; full project rebuild
+  inside 1800s budget); earlier pre-sync runs instead returned `REJECTED (not-a-project-module)`.
+  Not a proof REJECTED; nothing about the Lean proof itself was contradicted. We did not inspect
+  `check-lean.mjs` internals beyond `goldbach_adapter.prepare`.
+- **Derived rule.** Strict verdict requires reading `STRICT VERDICT`. FAULT != REJECTED != ACCEPTED;
+  never report strict success on FAULT. A full-project temp rebuild may need a longer budget or a
+  prewarmed cache; `check.py` + `lake build` + `#print axioms` remain the repo's real verdicts here.
+  Separately, plain `lake build` fails for `Goldbach` target: missing `attack/lean/Goldbach.lean`
+  root (pre-existing upstream; not introduced by sync; not added).
+- **Map.** No `checked` claim added; B-012 remains `open`; nothing submitted on this lease.

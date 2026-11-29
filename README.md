@@ -172,3 +172,17 @@ python3 verify/verify_ladder.py 4000000000000000000 10000000000000000000000 veri
 g++ -O3 -std=c++17 -pthread verify/verify_finite.cpp -o verify/verify_finite
 ./verify/verify_finite 1000000000 1000000000000
 ```
+
+## Research updates applied (external, unverified)
+
+- **Kimi Agent Goldbach Research Update** (2026-11-30 zip): vendored + applied at
+  [`attack/research/kimi-agent-goldbach-research-update/`](attack/research/kimi-agent-goldbach-research-update/),
+  incl. `APPLIED.md` discrepancy log; findings logged in `attack/map/feed.jsonl`.
+- **Curated reading list** (2026-11-29, user-supplied): verbatim +
+  [`applied`](attack/research/curated-reading-list-2026-11-29-applied.md) at
+  [`attack/research/curated-reading-list-2026-11-29.md`](attack/research/curated-reading-list-2026-11-29.md).
+- **Vendored papers:** 33 arXiv PDFs in [`papers/`](papers/) with `CHECKSUMS.sha256`. Nothing external
+  is `checked`; conditional results keep hypotheses; **pointwise Strong Goldbach remains open.**
+- **External repos:** verified + shallow-cloned into gitignored `repos/` (not built; not tracked).
+- **New open blockers** from findings: `B-018` (discharge GRH axioms via lsernau/grh-lean; issue #14),
+  `B-019` (calr3 finite-verification input; issue #15); map has 19 blockers, 13 open.

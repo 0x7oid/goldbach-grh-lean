@@ -96,3 +96,57 @@ the blockers. tomorrow astra should make an attack on these problems."
   - **Exact switched-sieve parity conservation:** Proved `M(beta, 1^-) = -2 I_3(1/beta) <= 0` on `[1/5, 1/2]` (`sup = 0` identically on `[1/3, 1/2]`), while any `theta > 1` progression hypothesis is refuted by prime moduli `N < q <= N^(1+delta)/L^B`.
   - **Minimal Type II band proving Strong Goldbach:** In the Ford-Maynard comparison framework at **unconditional BV Type I level**, proved via a new 3-level minorant (`g = (1, -1, 2/5, -1/10)`) that a genuine signed Type II estimate on only **`N^0.4383 <= d <= sqrt(N)`** (`a_suff = 0.4383492128`) already proves Strong Goldbach for all sufficiently large even `N`, with a matching prime-free obstruction at `a_obs = 0.4756020344` (`2J = 1`). Under ordinary prime EH, any fixed upper-bound saving `c < 2` on one central semiprime band suffices.
 - **Honest state after Wave 4 (13 total Astra runs):** `22` checked finite/algebraic claims, `6` resolved blockers, `11` open blockers. Binary Goldbach remains **OPEN** (including under ERH), now compressed to two razor-sharp decisive targets (`liminf P_N^circ > -1/3` at `|gamma| < 2 log log N`, or signed Type II on `[N^0.4383, sqrt(N)]`).
+
+### 2026-11-29 — applied Kimi Agent Goldbach Research Update (external research, unverified)
+
+User: sync repo; upstream -> nisbenz/goldbach-grh-lean; unzip `Kimi_Agent_Goldbach Research Update.zip`
+and apply all findings; update issues/code/docs; continue work.
+
+- **Sync.** Added `upstream` remote `https://github.com/nisbenz/goldbach-grh-lean.git` (origin already
+  nisbenz). Fetched; fast-forwarded local `main` e873dc9 -> 8230a6d (10 commits; +43k lines incl.
+  Wave-64 B-012/B-013 audits, ~50 checked Lean files). Local uncommitted work preserved: stash +
+  merge + pop; append-only logs union-merged; 5-file conflict set resolved keeping both sides;
+  verified no local lines lost; no concurrent agents running; nothing pushed. Backups in
+  /tmp/opencode/sync-backup. No commit made (owner integrates; agents do not push).
+- **Applied.** Report `Goldbach_Deep_Research_Report.md`, `workspace_manifest.md`, 3 figures,
+  original zip vendored at `attack/research/kimi-agent-goldbach-research-update/`; applied-findings
+  map + discrepancy log `APPLIED.md`; 23 arXiv PDFs vendored `papers/` + sha256 + README; map notes
+  appended to B-002/3/4/5/7/10/11/12/13/14/15; cross-links B-004<->B-014; new open blockers
+  **B-018** (M0 discharge GRH axioms via lsernau/grh-lean) + **B-019** (M1 calr3 ladder); 27 `news`
+  feed events; journal. Issues: comments on #2-#12; new issues for B-018/B-019. Nothing promoted to
+  `checked`; external claims incl. "GRH proved 2026-11-20", arXiv IDs, exponents, formalized-ladder
+  claims remain UNVERIFIED. No GRH axiom discharged.
+- **Honesty discrepancies logged** (APPLIED.md): update written vs earlier snapshot (79 checked/464
+  decls/11 issues vs synced 17+2 blockers; attack/lean pinned v4.36.0); B-009 kite vs current
+  B-009 resolved; issue-number looseness; **B-015 numbers 1.8999998/1.39998 vs 1.899956/1.393854**;
+  GRH/function-field claims unverified; B-004 PDF now vendored; merge B-004/B-014 recommended not done.
+- **Continue work.** Synced repo builds: `lake build` on synced modules OK (plain `lake build`
+  needs missing `attack/lean/Goldbach.lean` root — pre-existing, not introduced). News monitor
+  `once` OK (no new papers). **B-012** leased `e8269ec5a7a241ec8c4755afccd5fa44`. Parent
+  re-verification of previously-untracked `attack/lean/Goldbach/ParityStrictDomination.lean`
+  (12 theorems incl. strict-domination ⇒ prime-mass lemmas; NOT proving B-012): `check.py file`
+  PASS/ACCEPTED run `babe66b16fb14d2d9edb38e9163908b2`; `lake build Goldbach.ParityStrictDomination`
+  OK; banned-token scan clean; `#print axioms` only [propext, Classical.choice, Quot.sound];
+  **strict_check FAULT (exit 3, timeout after 1800s; run 5b735b3357dd4e39a3e98f7d0d9597ee; NOT rejected/accepted; see attack/failures.md); repo-level verdicts above stand; no strict claim.** No new checked claim; B-012 open; lease released `out_of_time`.
+
+### 2026-11-29 — second findings source applied (user curated reading list)
+
+User: "use these findings too" + curated list (4 routes + parity bonus + repo table + download order).
+
+- **Verbatim.** Saved `attack/research/curated-reading-list-2026-11-29.md`; applied notes +
+  discrepancy log `curated-reading-list-2026-11-29-applied.md`.
+- **Papers.** Vendored 10 more arXiv PDFs (33 total in `papers/`): 2405.05727 (Runbo Li),
+  2207.09452 (Bordignon-Johnston-Starichkova explicit Chen), 2407.14368 (Ford-Maynard),
+  2109.02851 (Jared Duker Lichtman; **NOT "Lichtman & Pascadi"**; caveat kept), math/0404188,
+  1403.2957, 2106.09001, math/0610050, math/0405581, 2606.14804; CHECKSUMS regen. Kumchev-Tolev
+  Serdica 2005 recorded, not vendored. Honesty label preserved; nothing `checked`.
+- **Repos.** Verified + shallow-cloned (gitignored `repos/`, no builds): subfish-zhou/goldbach-lean,
+  calr3/ternary-goldbach, addq0320-alt/goldbach-grh-lean4, sthubbar/goldbach-lean
+  (**repos/sthubbar-goldbach-lean**; initial clone skipped due to name collision; corrected +
+  correction event appended), eospino12/GoldbachPsido, seisner1967-hash/goldbach-horizon,
+  subfish-zhou/conditional-goldbach-lean, lsernau/grh-lean (**HEAD 72fead1** = Kimi pinned commit).
+  User note "(subfish-zhou / JesseJShaffer)" recorded; remote owner `subfish-zhou`.
+- **B-015.** Read repos/goldbach-lean/Goldbach/OnePlusOneNine.lean `one_plus_one_nine` r^10<=q^9
+  (external source; not kernel-re-run); our derived-b discrepancy remains.
+- **Map/feed/issues.** Notes appended B-003/B-012/B-015; 21 events; comments on #3/#9/#12;
+  discrepancy list updated. No status changes.

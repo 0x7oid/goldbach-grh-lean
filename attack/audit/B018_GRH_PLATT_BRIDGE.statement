@@ -1,0 +1,24 @@
+(∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive →
+  ∀ s : ℂ, 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2) →
+((∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsPrimitive →
+    (Odd q → q ≤ 300000 → ∀ ρ : ℂ, χ.LFunction ρ = 0 → 0 < ρ.re → ρ.re < 1 →
+      |ρ.im| ≤ 1e8 / q → ρ.re = 1 / 2) ∧
+    (Even q → q ≤ 400000 → ∀ ρ : ℂ, χ.LFunction ρ = 0 → 0 < ρ.re → ρ.re < 1 →
+      |ρ.im| ≤ max (1e8 / q : ℝ) (200 + 7.5e7 / q) → ρ.re = 1 / 2)) →
+  ∀ n : ℕ, Odd n → 10 ^ 27 ≤ n →
+    ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ p + q + r = n) →
+((∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q), χ.IsPrimitive →
+    (Odd q → q ≤ 300000 → ∀ ρ : ℂ, χ.LFunction ρ = 0 → 0 < ρ.re → ρ.re < 1 →
+      |ρ.im| ≤ 1e8 / q → ρ.re = 1 / 2) ∧
+    (Even q → q ≤ 400000 → ∀ ρ : ℂ, χ.LFunction ρ = 0 → 0 < ρ.re → ρ.re < 1 →
+      |ρ.im| ≤ max (1e8 / q : ℝ) (200 + 7.5e7 / q) → ρ.re = 1 / 2)) →
+  (∀ n : ℕ, Even n → 4 ≤ n → n ≤ 4 * 10 ^ 18 →
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p + q = n) →
+  ∀ n : ℕ, Odd n → 5 < n →
+    ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ p + q + r = n) →
+(∀ n : ℕ, 10 ^ 27 ≤ n → Odd n →
+  ∃ p q r : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r) ∧
+((∀ n : ℕ, 2 < n → n ≤ 4 * 10 ^ 18 → Even n →
+  ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q) →
+  ∀ n : ℕ, 5 < n → Odd n →
+    ∃ p q r : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r)

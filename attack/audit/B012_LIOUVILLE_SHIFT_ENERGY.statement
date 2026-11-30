@@ -1,0 +1,6 @@
+∀ (G : Type) [Fintype G] [AddGroup G] (s : Finset G)
+  (f w : G → ℝ) (B : ℝ),
+  (∀ h ∈ s, 0 ≤ w h) →
+  (∀ h ∈ s, ∑ x : G, f (x + h) * f x ≤ B) →
+  2 * (∑ h ∈ s, w h) * ((∑ x : G, (f x) ^ 2) - B) ≤
+    ∑ h ∈ s, w h * (∑ x : G, (f (x + h) - f x) ^ 2)

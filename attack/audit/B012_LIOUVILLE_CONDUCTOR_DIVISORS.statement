@@ -1,0 +1,3 @@
+∀ (M : ℕ) (s : Finset ℕ),
+  (∑ d ∈ Finset.range M, ∑ k ∈ s.filter (fun k => k ∣ d + 1), k) =
+  ∑ k ∈ s, k * (M / k)

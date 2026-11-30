@@ -1,0 +1,4 @@
+∀ f c : ℕ, 0 < f → 0 < c →
+  (∑ e ∈ f.divisors.filter (fun e => c ∣ e),
+    ArithmeticFunction.moebius (f / e)) =
+  (if f = c then (1 : ℤ) else 0)

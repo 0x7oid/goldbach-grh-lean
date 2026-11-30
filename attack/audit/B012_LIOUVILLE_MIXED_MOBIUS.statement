@@ -1,0 +1,6 @@
+∀ (q : ℕ) (w : ℕ → ℕ → ℤ),
+  ArithmeticFunction.moebius q *
+    (∑ d ∈ q.divisors, ArithmeticFunction.moebius (q / d) * w d (q / d)) =
+  ∑ d ∈ q.divisors, if Nat.Coprime d (q / d) then
+    ArithmeticFunction.moebius d * ArithmeticFunction.moebius (q / d) ^ 2 * w d (q / d)
+    else 0

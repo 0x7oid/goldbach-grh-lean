@@ -1,0 +1,5 @@
+∀ (H : ℕ) (s : Finset ℂ) (u : ℂ),
+  ‖u‖ = 1 → (∀ r ∈ s, ‖r‖ = 1) →
+  ‖(∑ r ∈ s, ∑ h ∈ Finset.range H, (u / r) ^ (h + 1)) -
+      (if u ∈ s then (H : ℂ) else 0)‖ ≤
+    ∑ r ∈ s.erase u, 2 / ‖u / r - 1‖

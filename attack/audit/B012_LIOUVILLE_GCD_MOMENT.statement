@@ -1,0 +1,5 @@
+∀ (M t : ℕ) (a w : ℕ → ℝ), 0 < t →
+  (∑ q ∈ Finset.range M, a (q + 1) *
+    ∑ d ∈ (Nat.gcd (q + 1) t).divisors, w d) =
+  ∑ d ∈ t.divisors, w d *
+    ∑ j ∈ Finset.range (M / d), a (d * (j + 1))

@@ -190,3 +190,112 @@ During final ledger validation, an old scratch script named `queue.py` shadowed 
 - For a transfer, inspect whether the source proof's transformations
   preserve the new support. On a fresh checkout, verify the strict
   checker's cache prerequisite before judging a submitted proof.
+
+## 2026-11-30 — Liouville roughness threshold proof iteration
+
+- The first elaboration rewrote the factorization input as well as the
+  product bound's right-hand side, and used an unnamed namespace and an
+  untyped intermediate tactic expression. The corrected proof derives the
+  product inequality first and rewrites the resulting hypothesis with the
+  product and factor-count identities. It uses private helpers and gives the
+  intermediate inequalities explicit types.
+- The upstream existence proof still supplies no joint avoidance of small
+  factors. At the precise boundary `p^3+p`, even a witness with all factors
+  at least `p` can contain a composite. Keep the strict inequality in any
+  subsequent application, or account for the possible composite witnesses.
+
+## 2026-11-30 — restricting the upstream Liouville reflection assertion
+
+The positive-positive claim at twice a prime fails with the joint
+small-factor filter. At total 14, even the least sufficient cutoff, 3,
+excludes every positive-positive pair. The unfiltered claim remains
+usable in its original proof. Also, multiplicative sign twists hide
+square divisors. Use the exact joint factor restriction, or account for
+all excluded valuations rather than only their parity.
+
+## 2026-11-30 — centered dilation on filtered Liouville signs
+
+Every centered doubling orbit hits an even representative when the
+positive modulus is odd and not divisible by 3. Shrinking the support
+cannot restore the exact symmetry. For odd replacement multipliers
+in the range tested by the audit, the parity change comes from the
+multiple of the modulus subtracted by the central representative.
+Track that wrap term before transferring multiplicative identities.
+
+The first Lean build used a tactic outside the theorem's imports to
+show a nonnegative power. The corrected proof uses `pow_nonneg`
+directly and preserves the recorded statement.
+
+## 2026-11-30 — absolute short-window transfer on Liouville support
+
+The absolute Fourier transfer from a center-free window loses the
+diagonal energy of the actual filtered sequence, even on minor arcs.
+It is therefore too large to prove a pointwise lower bound at the
+expected pair scale. Keep the target phase and the Fourier square in
+any use of the shifted average.
+
+The first Lean builds of the shift-energy inequality omitted the ordered
+finite-sum lemma's import and left part of a quadratic expression outside
+its sum binder. The corrected file imports the ordered finite sums and
+groups the summand explicitly.
+
+## 2026-11-30 — retaining rational frequencies in a short target window
+
+A nonnegative window of mass one can equal one at a rational frequency
+only if all occupied shifts have the same corresponding phase. Matching
+every small denominator imposes their least common multiple. Signed
+Ramanujan weights avoid that spacing constraint and recover a positive
+truncated model under the cited local mean square. They still leave
+the phase-sensitive center-to-window difference.
+
+With the narrow complex imports, `norm_one` is unavailable. The corrected
+Lean proof uses `Complex.norm_natCast` to evaluate the norm of one and
+keeps the recorded finite statement unchanged.
+
+## 2026-11-30 — Gauss sums at the square-root scale
+
+Bounding the imprimitive Gauss sum by a worst-case common divisor
+before averaging over moduli can lose the whole conductor saving.
+Expand its common-divisor weight first and count multiples of
+each divisor. This keeps moduli sharing factors with the target.
+
+The first Lean build of the finite multiples identity left a
+natural-number cast from the generic scalar sum. The corrected
+proof simplifies it with `Nat.cast_id`.
+
+## 2026-11-30 — bounding pairs by their character ratio
+
+Counting low-ratio conductors one character at a time loses the
+orthogonality on complete blocks and only saves for conductors below
+about the fourth root of the target. Complete the block indexed by
+the divisor first, then select exact conductors by Möbius inversion.
+The resulting square-root-scale estimate reaches ratio conductors
+below any fixed power less than one of the modulus.
+
+The first Lean attempt applied the divisor-complement sum identity
+backwards and introduced a second quotient. The corrected proof
+reindexes once and then applies the zeta–Möbius identity.
+
+## 2026-11-30 — common divisors and the near-full conductor cutoff
+
+A worst-case divisor-function factor of the target is too large for
+a logarithmic conductor comparison. Apply a positive gcd moment
+after summing over moduli, and retain the conductor-inversion
+weights when discarding the exceptional moduli.
+
+The first Lean build relied on omega to cancel subtraction outside
+opaque products and left a scalar undistributed over a finite sum.
+The corrected proof uses the exact positive-subtraction identity
+and the finite sum distribution lemma.
+
+## 2026-11-30 — divisor switching in the mixed prime error
+
+The unweighted progressions below the Bombieri–Vinogradov
+cutoff and the signed arithmetic model do not cover the
+Möbius-weighted prime records at divisors near the square-root
+scale. Keep the remaining prime indicator in the switched sum.
+
+The first Lean attempt did not split the conditional term and
+rewrote the modulus inside its own quotient when transporting
+squarefreeness. The corrected proof splits the conditional and
+states squarefreeness of the divisor product before rewriting.

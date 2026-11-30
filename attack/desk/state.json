@@ -171,6 +171,114 @@
       "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/BinarySingularSeriesAndTails.lean",
       "sha256": "8018d5c6b9ff5756a8e039fdd67dc82dc5bd7bdaf08cd0a3d0f8dc37bce14f3c",
       "created": "2026-11-30T19:12:27Z"
+    },
+    {
+      "submission_id": "97a7bc589231414fb747e0c12f0018b1",
+      "lease_id": "a0a2d2e77ddf4bc4a87f99f896618694",
+      "blocker_id": "B-003",
+      "holder": "codex-liouville-cutoff",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleRoughThreshold.lean",
+      "sha256": "769914dd35f9850e3edc5433d263c84f1f0a0c7c69eef04a1d7f78e98f7d4f76",
+      "created": "2026-11-30T18:57:15Z"
+    },
+    {
+      "submission_id": "b746dfaa05e242b599391aa8c121ccf3",
+      "lease_id": "bb472312f3614a6aade221da5b1097e5",
+      "blocker_id": "B-003",
+      "holder": "codex-liouville-reflection",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvillePositivePairCounterexample.lean",
+      "sha256": "2a53ac0fbeb30bc93354eb13e2cafc58b624e858d128f5048f5e4fc58c215a09",
+      "created": "2026-11-30T19:01:43Z"
+    },
+    {
+      "submission_id": "487e3e7056844fc4a5f5be89ef5f7bc1",
+      "lease_id": "4e59797dd1ba4a7a944046760d158c80",
+      "blocker_id": "B-003",
+      "holder": "codex-liouville-squarefree",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleTwoSquares.lean",
+      "sha256": "b84899e80e2e219d50922de22273d72da648251a33dbbdd7d0e10cb9dc99c0ab",
+      "created": "2026-11-30T19:07:07Z"
+    },
+    {
+      "submission_id": "c237040db2664cd7b67f55af5e204deb",
+      "lease_id": "204c44151f3345468eee69cade007a90",
+      "blocker_id": "B-003",
+      "holder": "codex-liouville-doubling",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleDoublingSupport.lean",
+      "sha256": "a1c1517a5514180c4c6dbc27281b45b248264a6420565a600dc44b5437e6c3b2",
+      "created": "2026-11-30T19:32:12Z"
+    },
+    {
+      "submission_id": "ddc8dcc732fb4b4c891bce1c86562328",
+      "lease_id": "1f2ae2be0d624fd69936cdf67e360829",
+      "blocker_id": "B-012",
+      "holder": "codex-liouville-near-cube",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleNearCubeFactors.lean",
+      "sha256": "cd06c4f9cdf927bad88dce2a8b5a427a723847ee4d773607a36ef22df3dd6ca6",
+      "created": "2026-11-30T19:40:20Z"
+    },
+    {
+      "submission_id": "1d4a135df5d34247ad4e2bdb031e6b6f",
+      "lease_id": "a8effbd9b48b48f082bb20d3effd7eb5",
+      "blocker_id": "B-012",
+      "holder": "codex-liouville-shift-energy",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleShiftEnergy.lean",
+      "sha256": "28b155e3330af4e51028a2751aeebda955206e91cc4ddc81f75960318b0485e4",
+      "created": "2026-11-30T19:46:26Z"
+    },
+    {
+      "submission_id": "1846255c10e542118dbd586f12f222b2",
+      "lease_id": "4710a78d4b4e450ea49e3ebc887f87de",
+      "blocker_id": "B-012",
+      "holder": "codex-liouville-short-rational-kernel",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleRationalKernel.lean",
+      "sha256": "9b06379f2cd33f1f5cd5bd941945571c63949d8c982042c896eda07656ae42e3",
+      "created": "2026-11-30T19:53:42Z"
+    },
+    {
+      "submission_id": "9a2ea0d222474ae99cde7fecce75355e",
+      "lease_id": "105312a79dc04f92855a53ea4813f068",
+      "blocker_id": "B-012",
+      "holder": "codex-liouville-singular-cutoff",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleDivisorToggle.lean",
+      "sha256": "9b6fb787900ac43a7c72481703d3b420b5d0ec567706659382f952299be4799f",
+      "created": "2026-11-30T20:00:40Z"
+    },
+    {
+      "submission_id": "4f97693474614c3b8aed806baec54b18",
+      "lease_id": "9c90f43338134dabb055dd80d7898552",
+      "blocker_id": "B-012",
+      "holder": "codex-liouville-product-conductor",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleConductorDivisors.lean",
+      "sha256": "ce96094f3fb2f1b1599e6f7dcf4d26b027ffc171fc5ab094d42893ccf7196d28",
+      "created": "2026-11-30T20:07:19Z"
+    },
+    {
+      "submission_id": "a8d671d037a4406bb0db148f358fae06",
+      "lease_id": "b4ffe6f104f2495b97c769c236c42bb0",
+      "blocker_id": "B-012",
+      "holder": "codex-liouville-character-ratios",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleRatioDivisor.lean",
+      "sha256": "4003bd0d64129cfc19f306f983f3f39b039e39a86ef2972763d5292ac8bacdf7",
+      "created": "2026-11-30T20:15:10Z"
+    },
+    {
+      "submission_id": "a16bd8c41a8c49c7b2f161d9b7e84fd8",
+      "lease_id": "6efc99a41258497fa545ae4136de380f",
+      "blocker_id": "B-012",
+      "holder": "codex-liouville-gcd-moment",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleGcdMoment.lean",
+      "sha256": "8123762217c0faf7e4030768f1f292941e633edb8a0f25ebd9b9e586a8508698",
+      "created": "2026-11-30T20:24:04Z"
+    },
+    {
+      "submission_id": "da5ba03cc2bb4562af0dd9a96607e2cb",
+      "lease_id": "dc134b3eafb5491f918ea4547e46b61c",
+      "blocker_id": "B-012",
+      "holder": "codex-liouville-mixed-divisor-switch",
+      "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleMixedMobius.lean",
+      "sha256": "5c6a0915103b719846a18c1dd2d39bc07f8bdc1a63946b0a0b184d467c66201a",
+      "created": "2026-11-30T20:51:37Z"
     }
   ]
 }

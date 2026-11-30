@@ -1,0 +1,7 @@
+∀ p : ℕ, p.Prime →
+  IsLeast {n : ℕ | ∃ a b : ℕ,
+    1 < a ∧ 1 < b ∧ a + b = n ∧
+    ArithmeticFunction.liouville a = -1 ∧ ArithmeticFunction.liouville b = -1 ∧
+    (∀ q : ℕ, q.Prime → q ∣ a → p ≤ q) ∧
+    (∀ q : ℕ, q.Prime → q ∣ b → p ≤ q) ∧
+    ¬ (a.Prime ∧ b.Prime)} (p ^ 3 + p)

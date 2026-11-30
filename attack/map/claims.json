@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/claims v1",
-  "updated_at": "2026-11-30T19:12:27+00:00",
+  "updated_at": "2026-11-30T20:52:08.714808+00:00",
   "claims": [
     {
       "id": "GB-BINARY",
@@ -737,6 +737,102 @@
       "statement": "Goldbach.BinarySingularSeriesAndTails: formalizes real complex-exponential Ramanujan sums c_q(n) on Lean v4.36.0 and proves unconditionally all four remaining non-GRH analytic lemmas of proof/binary_goldbach_exceptional_proof.md: Lemma 2a (dyadic sum of |c_q(n).re|/phi(q)^2 <= X*b(q)/q^2 for squarefree q), Lemma 3b (major-arc truncation-tail L1 bound <= 2 X^(3/2) (log X)^2 for X > 4*10^18), Lemma 4a (absolute summability of a_q(n) and S_2(n) > 1.32032 for all even n >= 2 via Euler product + kernel-checked 7,836-prime wheel-30 twin-prime constant + Weierstrass tail), and Lemma 4b (infinite singular-series tail L1 bound <= 15 sqrt(X) log X via discrete Abel summation).",
       "source": "attack/lean/Goldbach/BinarySingularSeriesAndTails.lean; attack/audit/B018_BINARY_SINGULAR_SERIES_TAILS.statement; attack/audit/B018_BINARY_SINGULAR_SERIES_TAILS.md",
       "notes": "Strict run e65f1741c1414f4182fb1358e9edb2f5 ACCEPTED (182.8s, 3.70 GiB peak RSS, 359 kernel-replayed constants, axioms [propext, Classical.choice, Quot.sound], sha256 8018d5c6b9ff5756a8e039fdd67dc82dc5bd7bdaf08cd0a3d0f8dc37bce14f3c); desk submission 25d49902ccfa4b38827e8b542fbf42cf."
+    },
+    {
+      "id": "GB-B003-LIOUVILLE-ROUGH-THRESHOLD",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "For prime p, the least sum of two negative-Liouville-sign integers with every prime factor at least p and at least one composite summand is p^3+p.",
+      "source": "attack/lean/Goldbach/LiouvilleRoughThreshold.lean; attack/audit/B003_LIOUVILLE_ROUGH_THRESHOLD.statement; attack/audit/B003_LIOUVILLE_ROUGH_THRESHOLD.md",
+      "notes": "Goldbach.LiouvilleRoughThreshold; strict run a58efa70bc7a4353ae4b4c8b62de8d1b; allowed axioms only; desk submission 97a7bc589231414fb747e0c12f0018b1. The refined boundary band in the audit is a paper deduction."
+    },
+    {
+      "id": "GB-B003-LIOUVILLE-FILTERED-REFLECTION",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "No two odd natural numbers with Liouville sign +1 sum to 14.",
+      "source": "attack/lean/Goldbach/LiouvillePositivePairCounterexample.lean; attack/audit/B003_LIOUVILLE_POSITIVE_PAIR_COUNTEREXAMPLE.statement; attack/audit/B003_LIOUVILLE_FILTERED_REFLECTION.md",
+      "notes": "Strict run 9f1d465689be425190c1e1c54a49737d, desk submission b746dfaa05e242b599391aa8c121ccf3. This refutes the filtered positive-positive intermediate assertion. The sign-twist obstruction and exact filter in the audit are paper deductions."
+    },
+    {
+      "id": "GB-B003-LIOUVILLE-TWO-SQUARES",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "For consecutive primes r<s<t, a negative-Liouville-sign pair with every prime factor at least r and neither summand divisible by r^2 or s^2 consists of primes if its sum is below r*s*t+r.",
+      "source": "attack/lean/Goldbach/LiouvilleTwoSquares.lean; attack/audit/B003_LIOUVILLE_TWO_SQUARES.statement; attack/audit/B003_LIOUVILLE_TWO_SQUARES.md",
+      "notes": "Strict run 02065dcae79a4cb8a798672471c8f8f3, desk submission 487e3e7056844fc4a5f5be89ef5f7bc1. The square-divisible candidate bound in the report is an arithmetic deduction."
+    },
+    {
+      "id": "GB-B003-LIOUVILLE-DOUBLING-SUPPORT",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "For an integer P not divisible by 3, an integer-valued function supported on odd positive central representatives whose nonzero support is closed under absolute centered doubling is identically zero.",
+      "source": "attack/lean/Goldbach/LiouvilleDoublingSupport.lean; attack/audit/B003_LIOUVILLE_DOUBLING_SUPPORT.statement; attack/audit/B003_LIOUVILLE_DOUBLING_SUPPORT.md",
+      "notes": "Strict run c0697b0d61e348f08872283759257afe, desk submission c237040db2664cd7b67f55af5e204deb. Odd-multiplier asymptotics and the two-point correlation analysis in the report are paper deductions, with RH explicit where used."
+    },
+    {
+      "id": "GB-B012-LIOUVILLE-NEAR-CUBE-FACTORS",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "A negative-Liouville-sign composite m\u2264N<z^5 with every prime factor at least z is an ordered prime triple p*q*r, with z*q\u00b2\u2264N.",
+      "source": "attack/lean/Goldbach/LiouvilleNearCubeFactors.lean; attack/audit/B012_LIOUVILLE_NEAR_CUBE_FACTORS.statement; attack/audit/B012_LIOUVILLE_NEAR_CUBE.md",
+      "notes": "Strict run 7e4cb60e7fc249fe8020d51e33e93d34, desk submission ddc8dcc732fb4b4c891bce1c86562328. The uniform near-cube-root Selberg upper bound in the audit is a paper calculation."
+    },
+    {
+      "id": "GB-B012-LIOUVILLE-SHIFT-ENERGY",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "On a finite additive group, a nonnegative weighted sum of squared shift differences is at least twice the total weight times the diagonal energy minus the common upper bound for shift overlaps.",
+      "source": "attack/lean/Goldbach/LiouvilleShiftEnergy.lean; attack/audit/B012_LIOUVILLE_SHIFT_ENERGY.statement; attack/audit/B012_LIOUVILLE_SHIFT_ENERGY.md",
+      "notes": "Strict run 4bbd2e55f16446dca3def497ca2205ed, desk submission 1d4a135df5d34247ad4e2bdb031e6b6f. The prime-sieve and minor-arc energy consequences in the audit are paper deductions."
+    },
+    {
+      "id": "GB-B012-LIOUVILLE-RATIONAL-KERNEL",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "For finitely many unit-circle nodes, the sum of geometric kernels at another unit-circle point differs from its matching-node term by at most the sum of twice the inverse chord distances to the unmatched nodes.",
+      "source": "attack/lean/Goldbach/LiouvilleRationalKernel.lean; attack/audit/B012_LIOUVILLE_RATIONAL_KERNEL.statement; attack/audit/B012_LIOUVILLE_RATIONAL_KERNEL.md",
+      "notes": "Strict run 381ae35b20654eef8c7ccaf1ef230679, desk submission 1846255c10e542118dbd586f12f222b2. The localized prime and Liouville signed average in the audit is a paper deduction under explicit Dirichlet ERH."
+    },
+    {
+      "id": "GB-B012-LIOUVILLE-DIVISOR-TOGGLE",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "A product-weighted sum over subsets containing one prescribed element equals its weight times the sum formed by inserting that element into subsets of the other elements.",
+      "source": "attack/lean/Goldbach/LiouvilleDivisorToggle.lean; attack/audit/B012_LIOUVILLE_DIVISOR_TOGGLE.statement; attack/audit/B012_LIOUVILLE_SINGULAR_CUTOFF.md",
+      "notes": "Strict run bbc8a872c3514a5b927fe77e3391dde1, desk submission 9a2ea0d222474ae99cde7fecce75355e. The cutoff comparison and major-arc transfer estimates in the audit are paper deductions. ERH remains explicit for the short-window lower bound and power-sized prime major arcs."
+    },
+    {
+      "id": "GB-B012-LIOUVILLE-CONDUCTOR-DIVISORS",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "Summing the elements of a finite set of natural numbers that divide each positive integer up to M gives the sum over the set of k times floor(M/k).",
+      "source": "attack/lean/Goldbach/LiouvilleConductorDivisors.lean; attack/audit/B012_LIOUVILLE_CONDUCTOR_DIVISORS.statement; attack/audit/B012_LIOUVILLE_PRODUCT_CONDUCTORS.md",
+      "notes": "Strict run 9221ecb3e9b44544ad53850f8896ab22, desk submission 4f97693474614c3b8aed806baec54b18. The low-conductor and fixed-order minor-arc estimates are paper deductions under explicit Dirichlet ERH."
+    },
+    {
+      "id": "GB-B012-LIOUVILLE-RATIO-DIVISOR",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "For positive f,c, the sum of mu(f/e) over divisors e of f divisible by c is the indicator of f=c.",
+      "source": "attack/lean/Goldbach/LiouvilleRatioDivisor.lean; attack/audit/B012_LIOUVILLE_RATIO_DIVISOR.statement; attack/audit/B012_LIOUVILLE_RATIO_CONDUCTORS.md",
+      "notes": "Strict run 54fd804de5f348f983d7356f763e408c, desk submission a8d671d037a4406bb0db148f358fae06. The complete ratio and product block estimates are paper deductions under explicit Dirichlet ERH."
+    },
+    {
+      "id": "GB-B012-LIOUVILLE-GCD-MOMENT",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "The weighted sum over positive q up to M of a divisor sum on gcd(q,t) equals the sum over d|t of the divisor weight times the weighted sum over multiples of d up to M.",
+      "source": "attack/lean/Goldbach/LiouvilleGcdMoment.lean; attack/audit/B012_LIOUVILLE_GCD_MOMENT.statement; attack/audit/B012_LIOUVILLE_GCD_MOMENT.md",
+      "notes": "Strict run 7d910ee78d7743dfbc07135552612786, desk submission a16bd8c41a8c49c7b2f161d9b7e84fd8. The moment and near-full conductor cutoff under explicit Dirichlet ERH are paper deductions."
+    },
+    {
+      "id": "GB-B012-LIOUVILLE-MIXED-MOBIUS",
+      "status": "checked",
+      "hypothesis": "none",
+      "statement": "The product of Moebius weights mu(q) mu(q/d) in a divisor sum is mu(d) mu(q/d)^2 on coprime divisor-quotient pairs, and zero otherwise.",
+      "source": "attack/lean/Goldbach/LiouvilleMixedMobius.lean; attack/audit/B012_LIOUVILLE_MIXED_MOBIUS.statement; attack/audit/B012_LIOUVILLE_MIXED_DIVISOR_SWITCH.md",
+      "notes": "Strict run 25d6089a565940ebb5c9e8a8a3030c3e, desk submission da5ba03cc2bb4562af0dd9a96607e2cb. The switched analytic formula, small-divisor bound, and RH-dependent residual model removal are paper deductions."
     }
   ]
 }

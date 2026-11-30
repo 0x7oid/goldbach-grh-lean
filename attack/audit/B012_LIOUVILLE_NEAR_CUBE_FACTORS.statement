@@ -1,0 +1,5 @@
+∀ N z m : ℕ, 2 ≤ z → 1 < m → m ≤ N → N < z ^ 5 →
+  ArithmeticFunction.liouville m = -1 → ¬ m.Prime →
+  (∀ p : ℕ, p.Prime → p ∣ m → z ≤ p) →
+  ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧
+    z ≤ p ∧ p ≤ q ∧ q ≤ r ∧ p * q * r = m ∧ z * q ^ 2 ≤ N

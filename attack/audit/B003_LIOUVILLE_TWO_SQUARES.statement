@@ -1,0 +1,8 @@
+∀ r s t a b : ℕ, 2 ≤ r → r < s → s < t →
+  (∀ q : ℕ, q.Prime → r ≤ q → q = r ∨ q = s ∨ t ≤ q) →
+  1 < a → 1 < b →
+  ArithmeticFunction.liouville a = -1 → ArithmeticFunction.liouville b = -1 →
+  (∀ q : ℕ, q.Prime → q ∣ a → r ≤ q) →
+  (∀ q : ℕ, q.Prime → q ∣ b → r ≤ q) →
+  ¬ r ^ 2 ∣ a → ¬ s ^ 2 ∣ a → ¬ r ^ 2 ∣ b → ¬ s ^ 2 ∣ b →
+  a + b < r * s * t + r → a.Prime ∧ b.Prime

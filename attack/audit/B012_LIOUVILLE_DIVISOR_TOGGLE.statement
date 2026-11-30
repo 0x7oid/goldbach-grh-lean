@@ -1,0 +1,6 @@
+∀ (s : Finset ℕ) (p : ℕ) (a : ℕ → ℝ) (g : Finset ℕ → ℝ),
+  p ∈ s →
+  (∑ d ∈ s.powerset.filter (fun d => p ∈ d),
+    (∏ q ∈ d, a q) * g d) =
+  a p * (∑ d ∈ (s.erase p).powerset,
+    (∏ q ∈ d, a q) * g (insert p d))

@@ -1,0 +1,152 @@
+(∀ N : ℕ,
+  (∑ p ∈ (Finset.Icc 1 N).filter Nat.Prime, Real.log (p : ℝ)) ≤ Real.log 4 * (N : ℝ)) ∧
+(∀ N : ℕ,
+  (∑ m ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt m) ≤ (3 / 2 : ℝ) * Real.log 4 * (N : ℝ)) ∧
+(∀ X : ℕ, 4 * 10 ^ 18 < X →
+  (∑ m ∈ @Finset.filter ℕ (fun m => ¬ Nat.Prime m) (Classical.decPred _) (Finset.Icc 1 X),
+    ArithmeticFunction.vonMangoldt m) ≤ (142620 / 100000 : ℝ) * Real.sqrt (X : ℝ)) ∧
+(∀ q n : ℕ,
+  (∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+    Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).im = 0) ∧
+((∀ (M2 T U : ℝ → ℕ → ℝ) (S2 : ℕ → ℝ),
+    (∀ n : ℕ, 2 < n → n ≤ 4 * 10 ^ 18 → Even n →
+      ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q) →
+    (∀ X : ℕ, 4 * 10 ^ 18 < X →
+      (∑ m ∈ @Finset.filter ℕ (fun m => ¬ Nat.Prime m) (Classical.decPred _) (Finset.Icc 1 X),
+        ArithmeticFunction.vonMangoldt m) ≤ (142620 / 100000 : ℝ) * Real.sqrt (X : ℝ)) →
+    (∀ X : ℕ, 4 * 10 ^ 18 < X →
+      (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+        ((∑ j ∈ Finset.Icc 1 (n - 1),
+            Real.exp (-(n : ℝ) / (X : ℝ)) *
+              ArithmeticFunction.vonMangoldt j * ArithmeticFunction.vonMangoldt (n - j)) -
+          M2 (X : ℝ) n) ^ 2)
+        ≤ 1600 * (X : ℝ) ^ ((5 : ℝ) / 2) * (Real.log (X : ℝ)) ^ 3 ∧
+      (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+        |T (X : ℝ) n|)
+        ≤ 2 * (X : ℝ) ^ ((3 : ℝ) / 2) * (Real.log (X : ℝ)) ^ 2 ∧
+      (∀ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+        (132032 / 100000 : ℝ) < S2 n ∧
+        0 ≤ U (X : ℝ) n ∧
+        |M2 (X : ℝ) n - ((n : ℝ) * Real.exp (-(n : ℝ) / (X : ℝ))) * S2 n|
+          ≤ |T (X : ℝ) n| + ((n : ℝ) * Real.exp (-(n : ℝ) / (X : ℝ))) * U (X : ℝ) n) ∧
+      (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+        |U (X : ℝ) n|)
+        ≤ 15 * Real.sqrt (X : ℝ) * Real.log (X : ℝ)) →
+    (∀ X : ℕ, 4 ≤ X →
+      ((@Finset.filter ℕ
+        (fun n => Even n ∧ ¬ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q)
+        (Classical.decPred _) (Finset.Icc 4 X)).card : ℝ)
+        ≤ 2000000 * Real.sqrt (X : ℝ) * (Real.log (X : ℝ)) ^ 3) ∧
+    Filter.Tendsto
+      (fun X : ℕ =>
+        ((@Finset.filter ℕ
+          (fun n => Even n ∧ ¬ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q)
+          (Classical.decPred _) (Finset.Icc 4 X)).card : ℝ) / (X : ℝ))
+      Filter.atTop (nhds 0)) →
+ ((∀ X : ℕ, 4 * 10 ^ 18 < X →
+      let Q := Nat.floor (Real.sqrt (2 * Real.pi * (X : ℝ)))
+      let H := Q / 2
+      (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+        ∑ q ∈ Finset.Icc 1 H,
+          (if Squarefree q then
+            |(∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+                Complex.exp (2 * Real.pi * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).re /
+              ((Nat.totient q : ℝ) ^ 2)|
+          else 0) * ((q : ℝ) * (Q : ℝ) / Real.pi ^ 2))
+        ≤ 2 * (X : ℝ) ^ ((3 : ℝ) / 2) * (Real.log (X : ℝ)) ^ 2) ∧
+  (∀ n : ℕ, 2 ≤ n → Even n →
+      Summable (fun q : ℕ =>
+        if 1 ≤ q ∧ Squarefree q then
+          |(∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+              Complex.exp (2 * Real.pi * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).re /
+            ((Nat.totient q : ℝ) ^ 2)|
+        else 0) ∧
+      (132032 / 100000 : ℝ) <
+        ∑' q : ℕ,
+          if 1 ≤ q ∧ Squarefree q then
+            (∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+                Complex.exp (2 * Real.pi * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).re /
+              ((Nat.totient q : ℝ) ^ 2)
+          else 0) ∧
+  (∀ X : ℕ, 4 * 10 ^ 18 < X →
+      let H := Nat.floor (Real.sqrt (2 * Real.pi * (X : ℝ))) / 2
+      (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+        ∑' q : ℕ,
+          if H < q ∧ Squarefree q then
+            |(∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+                Complex.exp (2 * Real.pi * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).re /
+              ((Nat.totient q : ℝ) ^ 2)|
+          else 0)
+        ≤ 15 * Real.sqrt (X : ℝ) * Real.log (X : ℝ))) →
+ (∀ q : ℕ, 1 ≤ q → Real.sqrt ((q : ℝ) / 2) ≤ (Nat.totient q : ℝ)) →
+ (∀ (α : ℝ) (Q : ℕ), 1 ≤ Q →
+    ∃ (q : ℕ) (a : ℤ), 1 ≤ q ∧ q ≤ Q ∧ Int.gcd a q = 1 ∧
+      |α - (a : ℝ) / (q : ℝ)| ≤ 1 / ((q : ℝ) * (Q : ℝ))) →
+ (∀ X : ℕ, 4 * 10 ^ 18 < X →
+    let Q := Nat.floor (Real.sqrt (2 * Real.pi * (X : ℝ)))
+    let H := Q / 2
+    let c : ℝ := -(1 / (2 * (Q : ℝ)))
+    let M : ℝ → ℂ := fun α =>
+      ∑ q ∈ Finset.Icc 1 H, ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+        if |α - (a : ℝ) / (q : ℝ)| ≤ 1 / (2 * (q : ℝ) * (Q : ℝ)) then
+          (ArithmeticFunction.moebius q : ℂ) /
+            ((Nat.totient q : ℂ) *
+              (1 / (X : ℂ) - 2 * (Real.pi : ℂ) * Complex.I * ((α - (a : ℝ) / (q : ℝ) : ℝ) : ℂ)))
+        else 0
+    intervalIntegral (fun α : ℝ => ‖M α‖ ^ 2) c (c + 1) MeasureTheory.volume ≤
+      (X : ℝ) * Real.exp 1 * (1 + Real.log (H : ℝ)) / 2 ∧
+    ∀ n : ℕ, 1 ≤ n →
+      ‖intervalIntegral
+          (fun α : ℝ =>
+            M α ^ 2 * Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (α : ℂ)))
+          c (c + 1) MeasureTheory.volume -
+        (∑ q ∈ Finset.Icc 1 H,
+          if Squarefree q then
+            (∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+              Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))) /
+              ((Nat.totient q : ℂ) ^ 2)
+          else 0) * (((n : ℝ) * Real.exp (-(n : ℝ) / (X : ℝ)) : ℝ) : ℂ)‖ ≤
+        ∑ q ∈ Finset.Icc 1 H,
+          (if Squarefree q then
+            ‖(∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+                Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))) /
+              ((Nat.totient q : ℂ) ^ 2)‖
+          else 0) * ((q : ℝ) * (Q : ℝ) / Real.pi ^ 2)) →
+ (∀ X : ℕ, 1 ≤ X → ∀ c : ℝ,
+    let S : ℝ → ℂ := fun α =>
+      ∑' m : ℕ,
+        ((ArithmeticFunction.vonMangoldt m * Real.exp (-(m : ℝ) / (X : ℝ)) : ℝ) : ℂ) *
+        Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (m : ℂ) * (α : ℂ))
+    ∀ n : ℕ,
+      intervalIntegral
+        (fun α : ℝ =>
+          S α ^ 2 * Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (α : ℂ)))
+        c (c + 1) MeasureTheory.volume =
+      ((∑ j ∈ Finset.Ioo 0 n,
+          Real.exp (-(n : ℝ) / (X : ℝ)) *
+            ArithmeticFunction.vonMangoldt j * ArithmeticFunction.vonMangoldt (n - j) : ℝ) : ℂ)) →
+ (∀ n : ℕ, 2 < n → n ≤ 4 * 10 ^ 18 → Even n →
+    ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q) →
+ (∀ X : ℕ, 4 * 10 ^ 18 < X →
+    let Q := Nat.floor (Real.sqrt (2 * Real.pi * (X : ℝ)))
+    let S : ℝ → ℂ := fun α =>
+      ∑' m : ℕ,
+        ((ArithmeticFunction.vonMangoldt m * Real.exp (-(m : ℝ) / (X : ℝ)) : ℝ) : ℂ) *
+        Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (m : ℂ) * (α : ℂ))
+    ∀ (α : ℝ) (q : ℕ) (a : ℤ), 1 ≤ q → q ≤ Q → Int.gcd a q = 1 →
+      |α - (a : ℝ) / (q : ℝ)| ≤ 1 / ((q : ℝ) * (Q : ℝ)) →
+      ‖S α - (ArithmeticFunction.moebius q : ℂ) /
+        ((Nat.totient q : ℂ) *
+          (1 / (X : ℂ) - 2 * (Real.pi : ℂ) * Complex.I * ((α - (a : ℝ) / (q : ℝ) : ℝ) : ℂ)))‖ ≤
+        15 * (X : ℝ) ^ ((3 : ℝ) / 4) * Real.log (X : ℝ)) →
+ (∀ X : ℕ, 4 ≤ X →
+    ((@Finset.filter ℕ
+      (fun n => Even n ∧ ¬ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q)
+      (Classical.decPred _) (Finset.Icc 4 X)).card : ℝ)
+      ≤ 2000000 * Real.sqrt (X : ℝ) * (Real.log (X : ℝ)) ^ 3) ∧
+ Filter.Tendsto
+   (fun X : ℕ =>
+     ((@Finset.filter ℕ
+       (fun n => Even n ∧ ¬ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q)
+       (Classical.decPred _) (Finset.Icc 4 X)).card : ℝ) / (X : ℝ))
+   Filter.atTop (nhds 0))

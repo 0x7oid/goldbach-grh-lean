@@ -1,0 +1,4 @@
+(∀ n : Nat, 2 < n → n ≤ 4 * 10 ^ 18 → Even n →
+  ∃ p q : Nat, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q) →
+∀ n : Nat, 5 < n → n ≤ 10 ^ 22 → Odd n →
+  ∃ p q r : Nat, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ n = p + q + r

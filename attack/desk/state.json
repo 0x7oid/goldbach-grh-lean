@@ -162,6 +162,15 @@
       "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleScaling.lean",
       "sha256": "a06b3b486e39453a4292f0beb0215a146bbc73f207c44bd7dd8585d13b63198d",
       "created": "2026-11-30T18:31:20Z"
+    },
+    {
+      "submission_id": "25d49902ccfa4b38827e8b542fbf42cf",
+      "lease_id": "de813d64c4544ffcbdb0029c1b104d77",
+      "blocker_id": "B-018",
+      "holder": "antigravity-b018-ss",
+      "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/BinarySingularSeriesAndTails.lean",
+      "sha256": "8018d5c6b9ff5756a8e039fdd67dc82dc5bd7bdaf08cd0a3d0f8dc37bce14f3c",
+      "created": "2026-11-30T19:12:27Z"
     }
   ]
 }

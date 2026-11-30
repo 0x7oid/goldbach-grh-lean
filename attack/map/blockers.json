@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/blockers v1",
-  "updated_at": "2026-11-28T20:57:46.944086+00:00",
+  "updated_at": "2026-11-30T12:35:22.658524+00:00",
   "note": "Enriched from audit/REPO_AUDIT.md (25 blockers catalogued); 7 highest-value seeded here.",
   "blockers": [
     {
@@ -317,7 +317,7 @@
       "route": "Evaluate importing calr3's ladder as checked input; record explicit hypothesis like calr3 HYPOTHESES.md; independent small-scale re-verification 1e6 -> 1e9 -> ...; keep OeSHP14 4e18 citation as explicit hypothesis if adoption too heavy; do not block other work on this.",
       "assigned_to": null,
       "source": "attack/research/kimi-agent-goldbach-research-update §3.2 #7 / §5 M1; NOT checked",
-      "note": "Feeds B-007; does not prove pointwise Goldbach; no push of external checked claims into our map.",
+      "note": "Feeds B-007; does not prove pointwise Goldbach; no push of external checked claims into our map. Issue #15 finite-range milestone through 1,000,000 passed strict check 7bc828f89ad543e69c07e4999aadab1a (GB-FINITE-1000000). The ladder evaluation and larger ranges remain open.",
       "related": [
         "B-007"
       ],

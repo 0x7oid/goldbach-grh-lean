@@ -1,0 +1,105 @@
+(∀ X : ℝ, 0 < X → ∀ n : ℕ, 1 ≤ n →
+  MeasureTheory.integral MeasureTheory.volume
+    (fun β : ℝ =>
+      ((1 / (X : ℂ) - 2 * (Real.pi : ℂ) * Complex.I * (β : ℂ)) ^ 2)⁻¹ *
+      Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (β : ℂ))) =
+    (((n : ℝ) * Real.exp (-(n : ℝ) / X) : ℝ) : ℂ) ∧
+  ∀ w : ℝ, 0 < w →
+    ‖intervalIntegral
+        (fun β : ℝ =>
+          ((1 / (X : ℂ) - 2 * (Real.pi : ℂ) * Complex.I * (β : ℂ)) ^ 2)⁻¹ *
+          Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (β : ℂ)))
+        (-w) w MeasureTheory.volume -
+      (((n : ℝ) * Real.exp (-(n : ℝ) / X) : ℝ) : ℂ)‖ ≤
+      1 / (2 * Real.pi ^ 2 * w)) ∧
+(∀ X : ℝ, 0 < X →
+  MeasureTheory.integral MeasureTheory.volume
+    (fun β : ℝ => ‖(1 / (X : ℂ) - 2 * (Real.pi : ℂ) * Complex.I * (β : ℂ))⁻¹‖ ^ 2) =
+    X / 2) ∧
+(∀ H : ℕ, 1 ≤ H →
+  ∑ q ∈ Finset.Icc 1 H, (1 : ℝ) / (Nat.totient q : ℝ) ≤
+    Real.exp 1 * (1 + Real.log (H : ℝ))) ∧
+(∀ q : ℕ, 1 ≤ q → Real.sqrt ((q : ℝ) / 2) ≤ (Nat.totient q : ℝ)) ∧
+(∀ (α : ℝ) (Q : ℕ), 1 ≤ Q →
+  ∃ (q : ℕ) (a : ℤ), 1 ≤ q ∧ q ≤ Q ∧ Int.gcd a q = 1 ∧
+    |α - (a : ℝ) / (q : ℝ)| ≤ 1 / ((q : ℝ) * (Q : ℝ))) ∧
+(∀ X : ℕ, 4 * 10 ^ 18 < X →
+  let Q := Nat.floor (Real.sqrt (2 * Real.pi * (X : ℝ)))
+  let H := Q / 2
+  let c : ℝ := -(1 / (2 * (Q : ℝ)))
+  let M : ℝ → ℂ := fun α =>
+    ∑ q ∈ Finset.Icc 1 H, ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+      if |α - (a : ℝ) / (q : ℝ)| ≤ 1 / (2 * (q : ℝ) * (Q : ℝ)) then
+        (ArithmeticFunction.moebius q : ℂ) /
+          ((Nat.totient q : ℂ) *
+            (1 / (X : ℂ) - 2 * (Real.pi : ℂ) * Complex.I * ((α - (a : ℝ) / (q : ℝ) : ℝ) : ℂ)))
+      else 0
+  intervalIntegral (fun α : ℝ => ‖M α‖ ^ 2) c (c + 1) MeasureTheory.volume ≤
+    (X : ℝ) * Real.exp 1 * (1 + Real.log (H : ℝ)) / 2 ∧
+  ∀ n : ℕ, 1 ≤ n →
+    ‖intervalIntegral
+        (fun α : ℝ =>
+          M α ^ 2 * Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (α : ℂ)))
+        c (c + 1) MeasureTheory.volume -
+      (∑ q ∈ Finset.Icc 1 H,
+        if Squarefree q then
+          (∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+            Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))) /
+            ((Nat.totient q : ℂ) ^ 2)
+        else 0) * (((n : ℝ) * Real.exp (-(n : ℝ) / (X : ℝ)) : ℝ) : ℂ)‖ ≤
+      ∑ q ∈ Finset.Icc 1 H,
+        (if Squarefree q then
+          ‖(∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+              Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))) /
+            ((Nat.totient q : ℂ) ^ 2)‖
+        else 0) * ((q : ℝ) * (Q : ℝ) / Real.pi ^ 2)) ∧
+(∀ X : ℕ, 1 ≤ X → ∀ c : ℝ,
+  let S : ℝ → ℂ := fun α =>
+    ∑' m : ℕ,
+      ((ArithmeticFunction.vonMangoldt m * Real.exp (-(m : ℝ) / (X : ℝ)) : ℝ) : ℂ) *
+      Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (m : ℂ) * (α : ℂ))
+  (∀ n : ℕ,
+    intervalIntegral
+      (fun α : ℝ =>
+        S α ^ 2 * Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (α : ℂ)))
+      c (c + 1) MeasureTheory.volume =
+    ((∑ j ∈ Finset.Ioo 0 n,
+        Real.exp (-(n : ℝ) / (X : ℝ)) *
+          ArithmeticFunction.vonMangoldt j * ArithmeticFunction.vonMangoldt (n - j) : ℝ) : ℂ)) ∧
+  ((∀ N : ℕ, ∑ m ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt m ≤
+      (103883 / 100000 : ℝ) * (N : ℝ)) →
+    intervalIntegral (fun α : ℝ => ‖S α‖ ^ 2) c (c + 1) MeasureTheory.volume ≤
+      (1039 / 1000 : ℝ) * (X : ℝ) * (Real.log (X : ℝ) / 2 + 1))) ∧
+(∀ X : ℕ, 4 * 10 ^ 18 < X →
+  let Q := Nat.floor (Real.sqrt (2 * Real.pi * (X : ℝ)))
+  let H := Q / 2
+  let c : ℝ := -(1 / (2 * (Q : ℝ)))
+  let S : ℝ → ℂ := fun α =>
+    ∑' m : ℕ,
+      ((ArithmeticFunction.vonMangoldt m * Real.exp (-(m : ℝ) / (X : ℝ)) : ℝ) : ℂ) *
+      Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (m : ℂ) * (α : ℂ))
+  let M : ℝ → ℂ := fun α =>
+    ∑ q ∈ Finset.Icc 1 H, ∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+      if |α - (a : ℝ) / (q : ℝ)| ≤ 1 / (2 * (q : ℝ) * (Q : ℝ)) then
+        (ArithmeticFunction.moebius q : ℂ) /
+          ((Nat.totient q : ℂ) *
+            (1 / (X : ℂ) - 2 * (Real.pi : ℂ) * Complex.I * ((α - (a : ℝ) / (q : ℝ) : ℝ) : ℂ)))
+      else 0
+  (∀ N : ℕ, ∑ m ∈ Finset.Icc 1 N, ArithmeticFunction.vonMangoldt m ≤
+    (103883 / 100000 : ℝ) * (N : ℝ)) →
+  (∀ (α : ℝ) (q : ℕ) (a : ℤ), 1 ≤ q → q ≤ Q → Int.gcd a q = 1 →
+    |α - (a : ℝ) / (q : ℝ)| ≤ 1 / ((q : ℝ) * (Q : ℝ)) →
+    ‖S α - (ArithmeticFunction.moebius q : ℂ) /
+      ((Nat.totient q : ℂ) *
+        (1 / (X : ℂ) - 2 * (Real.pi : ℂ) * Complex.I * ((α - (a : ℝ) / (q : ℝ) : ℝ) : ℂ)))‖ ≤
+      15 * (X : ℝ) ^ ((3 : ℝ) / 4) * Real.log (X : ℝ)) →
+  (∀ α ∈ Set.Icc c (c + 1), ‖S α - M α‖ ≤ 20 * (X : ℝ) ^ ((3 : ℝ) / 4) * Real.log (X : ℝ)) ∧
+  (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+    ‖((∑ j ∈ Finset.Ioo 0 n,
+        Real.exp (-(n : ℝ) / (X : ℝ)) *
+          ArithmeticFunction.vonMangoldt j * ArithmeticFunction.vonMangoldt (n - j) : ℝ) : ℂ) -
+      intervalIntegral
+        (fun α : ℝ =>
+          M α ^ 2 * Complex.exp (-2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (α : ℂ)))
+        c (c + 1) MeasureTheory.volume‖ ^ 2
+    ≤ 1600 * (X : ℝ) ^ ((5 : ℝ) / 2) * (Real.log (X : ℝ)) ^ 3))

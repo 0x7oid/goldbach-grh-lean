@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/blockers v1",
-  "updated_at": "2026-11-30T12:35:22.658524+00:00",
+  "updated_at": "2026-11-30T16:42:11.685524+00:00",
   "note": "Enriched from audit/REPO_AUDIT.md (25 blockers catalogued); 7 highest-value seeded here.",
   "blockers": [
     {
@@ -303,7 +303,7 @@
       "route": "Pin lsernau/grh-lean to a verified commit; add Lake dependency; discharge repo GRH axioms; re-export weak Goldbach + exceptional-set theorems; `#print axioms` shows only propext/Classical.choice/Quot.sound; do NOT re-prove GRH in-repo.",
       "assigned_to": null,
       "source": "attack/research/kimi-agent-goldbach-research-update §2.1/§4.1/§5 M0; NOT checked",
-      "note": "Highest-leverage recommendation in source update. Hypothesis stays recorded; conditional results remain conditional until axioms are actually discharged in a checked build. Pointwise Strong Goldbach unaffected. Risk: dependency surgery breaks claims map; pin verified commit; never track master blindly.",
+      "note": "Highest-leverage recommendation in source update. Hypothesis stays recorded; conditional results remain conditional until axioms are actually discharged in a checked build. Pointwise Strong Goldbach unaffected. Risk: dependency surgery breaks claims map; pin verified commit; never track master blindly. Audit 2026-11-30 (attack/audit/B018_GRH_LEAN_AUDIT.md): pinned lsernau/grh-lean@72fead10 and calr3/ternary-goldbach@393d56d4 share Lean v4.35.0, exact Mathlib rev 56a00585, all 9 shared packages, 0 module collisions, and 0 banned tokens across 794+454 .lean files (comments stripped). Naive import into lean/WeakGoldbach (v4.16.0) is blocked by 8 uninterpreted opaque axioms (R_total, M_coeff, R2_total, etc.) and 7 downstream circle-method axioms. Kernel-checked bridge Goldbach.GrhPlattBridge passed strict run 97e51a5a9c304771a7be6aaa3da5ccdb (GB-B018-GRH-PLATT-BRIDGE): PrimitiveDirichletLZerosOnLine -> PlattGRH collapses Weak Goldbach to 0 finite hypotheses for n>=10^27 and 1 finite hypothesis (4e18) overall once both v4.35.0 repos are replayed on a 32-64 GiB RAM host. Upstream replay and BinaryExceptional axiom discharge remain open.",
       "issue": 14
     },
     {

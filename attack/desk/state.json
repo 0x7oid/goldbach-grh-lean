@@ -117,6 +117,15 @@
       "file": "/home/adelayoub/goldbach-grh-lean/attack/lean/Goldbach/SharedCofactor.lean",
       "sha256": "708a76acb00a9dfa4373f132f36b9fe106d7d9596f1c381011843aaf2b969ae6",
       "created": "2026-11-28T17:41:46Z"
+    },
+    {
+      "submission_id": "eca69615c83f4de48015987f42d29776",
+      "lease_id": "feea9a133f494d9297d91c4fbaec233d",
+      "blocker_id": "B-019",
+      "holder": "codex-issue15",
+      "file": "/tmp/goldbach15-replay-KMPyrBmM/repo/attack/lean/Goldbach/FiniteMillion.lean",
+      "sha256": "cec7bdd461b43f8322c6508f94ebce6d3caa56e2ce95bf9a035e18fbdbee6eb2",
+      "created": "2026-11-30T12:35:22Z"
     }
   ]
 }

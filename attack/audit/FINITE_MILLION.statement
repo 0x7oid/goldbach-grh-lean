@@ -1,0 +1,2 @@
+∀ n : Nat, 2 < n → n ≤ 1000000 → Even n →
+  ∃ p q : Nat, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q

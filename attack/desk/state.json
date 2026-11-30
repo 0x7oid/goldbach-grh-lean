@@ -279,6 +279,15 @@
       "file": "/home/nisbenz/.t3/projects/weak-goldbach/attack/lean/Goldbach/LiouvilleMixedMobius.lean",
       "sha256": "5c6a0915103b719846a18c1dd2d39bc07f8bdc1a63946b0a0b184d467c66201a",
       "created": "2026-11-30T20:51:37Z"
+    },
+    {
+      "submission_id": "eb874a2e7ada46c191d668444de051e2",
+      "lease_id": "417cc7c0dce542598f1c3d4bd52a7202",
+      "blocker_id": "B-002",
+      "holder": "antigravity-b002-cm",
+      "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/BinaryCircleMethodL2.lean",
+      "sha256": "2543e4d5ad2ad9d0efc3f3c8e4afb392dc5c681f6bd8b2cad3d2c6e743b93df6",
+      "created": "2026-11-30T21:30:47Z"
     }
   ]
 }

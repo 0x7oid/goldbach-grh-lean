@@ -144,6 +144,15 @@
       "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/ProthLadder1e22.lean",
       "sha256": "d3d6bba10bbd2b917accd95743a5046dbd4c497e8ed731df1aaa73d862ca01a1",
       "created": "2026-11-30T17:55:13Z"
+    },
+    {
+      "submission_id": "c61813bd6202428fa128c3ee26ac2695",
+      "lease_id": "df49ceb491044204b4a6cbc8f210d198",
+      "blocker_id": "B-018",
+      "holder": "antigravity-b018-ex",
+      "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/BinaryExceptionalEngine.lean",
+      "sha256": "6d0a8b056e30af1bbb67d49951cb6b3ff36246e8bc74025507ef393f5b378285",
+      "created": "2026-11-30T18:24:20Z"
     }
   ]
 }

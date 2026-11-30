@@ -126,6 +126,15 @@
       "file": "/tmp/goldbach15-replay-KMPyrBmM/repo/attack/lean/Goldbach/FiniteMillion.lean",
       "sha256": "cec7bdd461b43f8322c6508f94ebce6d3caa56e2ce95bf9a035e18fbdbee6eb2",
       "created": "2026-11-30T12:35:22Z"
+    },
+    {
+      "submission_id": "d78cfc1766054a24a03d6527689ba5f6",
+      "lease_id": "64348067d832407a9541533942db31e6",
+      "blocker_id": "B-018",
+      "holder": "antigravity-b018",
+      "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/GrhPlattBridge.lean",
+      "sha256": "16a3bf0af502b424a9d62b7dde853e37ecba991cd7551b1ec0df7318c08d1f66",
+      "created": "2026-11-30T16:41:48Z"
     }
   ]
 }

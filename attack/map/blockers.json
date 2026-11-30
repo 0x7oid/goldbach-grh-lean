@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/blockers v1",
-  "updated_at": "2026-11-30T16:42:11.685524+00:00",
+  "updated_at": "2026-11-30T17:55:45.583429+00:00",
   "note": "Enriched from audit/REPO_AUDIT.md (25 blockers catalogued); 7 highest-value seeded here.",
   "blockers": [
     {
@@ -317,7 +317,7 @@
       "route": "Evaluate importing calr3's ladder as checked input; record explicit hypothesis like calr3 HYPOTHESES.md; independent small-scale re-verification 1e6 -> 1e9 -> ...; keep OeSHP14 4e18 citation as explicit hypothesis if adoption too heavy; do not block other work on this.",
       "assigned_to": null,
       "source": "attack/research/kimi-agent-goldbach-research-update §3.2 #7 / §5 M1; NOT checked",
-      "note": "Feeds B-007; does not prove pointwise Goldbach; no push of external checked claims into our map. Issue #15 finite-range milestone through 1,000,000 passed strict check 7bc828f89ad543e69c07e4999aadab1a (GB-FINITE-1000000). The ladder evaluation and larger ranges remain open.",
+      "note": "Feeds B-007; does not prove pointwise Goldbach; no push of external checked claims into our map. Issue #15 finite-range milestone through 1,000,000 passed strict check 7bc828f89ad543e69c07e4999aadab1a (GB-FINITE-1000000). The ladder evaluation and larger ranges remain open. Kernel-checked 2,501-rung Proth prime ladder from 4*10^18 to 10^22 (Goldbach.ProthLadder1e22, GB-PROTH-LADDER-1E22) passed strict run a3b6ee109c454ffbaa2311f98a64d16a (214 constants, axioms [propext, Quot.sound, Classical.choice], 147s, 3.00 GiB RAM), discharging the exact [4*10^18, 10^22] ladder gap previously axiomatized as certified_prime_ladder_1e22. Independent binary verification above 1,000,000 and calr3 10^27 ladder replay remain open.",
       "related": [
         "B-007"
       ],

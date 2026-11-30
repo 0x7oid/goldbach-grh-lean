@@ -288,6 +288,15 @@
       "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/BinaryCircleMethodL2.lean",
       "sha256": "2543e4d5ad2ad9d0efc3f3c8e4afb392dc5c681f6bd8b2cad3d2c6e743b93df6",
       "created": "2026-11-30T21:30:47Z"
+    },
+    {
+      "submission_id": "52b9771e47c54ee2b0e0605cdea932cb",
+      "lease_id": "7a668b357a1544c2bef3836b94a7d5ea",
+      "blocker_id": "B-002",
+      "holder": "antigravity-b002-full",
+      "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/BinaryExceptionalFull.lean",
+      "sha256": "3b323b2d434768b55e8f1a3a7d1154294d0964e7c38f80d42933d05298fbb187",
+      "created": "2026-11-30T23:33:09Z"
     }
   ]
 }

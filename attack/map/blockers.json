@@ -25,7 +25,13 @@
       "why": "The repo's GRH result gives E(X)/X -> 0, not E(X) = 0. Closing the gap is the central blocker.",
       "route": "Fourier/reflection-hole and parity-countermodel analyses in proof/strong_goldbach_research.md; GRH zero-free-region refinements.",
       "assigned_to": null,
-      "note": "Astra Wave 1 (B002_ASTRA_CENTERING_ATTACK.md): H3 RH loss certified < 1.05e-7; U_N/(kappa*N) negative at 24967/24999 even N<=50000 (min -0.456535); PNT proves negative average of U_N; Lean v4.16.0 centering identities compiled. Pointwise signed lower bound remains open under ERH."
+      "note": "Astra Wave 1 (B002_ASTRA_CENTERING_ATTACK.md): H3 RH loss certified < 1.05e-7; U_N/(kappa*N) negative at 24967/24999 even N<=50000 (min -0.456535); PNT proves negative average of U_N; Lean v4.16.0 centering identities compiled. Pointwise signed lower bound remains open under ERH. Kimi update 2026-11-30: classical GRH (Dirichlet L-functions) claimed proved 2026-11-20 (Alpöge+Claude, Lean; Sutherland/Rubinstein verified; external, unverified by us) => HL 1924 E(X) << X^{1/2+eps} claimed unconditional; recommended M0 import lsernau/grh-lean to discharge GRH axioms (see B-018). Pointwise binary Goldbach still open even under GRH; M2 zero-phase wall liminf P_N° > -1/3 at Q=floor(N^{2/3}) retained.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30: classical GRH (Dirichlet L-functions) claimed proved 2026-11-20 (Alpöge+Claude, Lean; Sutherland/Rubinstein verified; external, unverified by us) => HL 1924 E(X) << X^{1/2+eps} claimed unconditional; recommended M0 import lsernau/grh-lean to discharge GRH axioms (see B-018). Pointwise binary Goldbach still open even under GRH; M2 zero-phase wall liminf P_N° > -1/3 at Q=floor(N^{2/3}) retained."
+        }
+      ]
     },
     {
       "id": "B-003",
@@ -34,10 +40,20 @@
       "status": "open",
       "parallel": 5,
       "difficulty": "hard",
-      "why": "The repo records a prime-free parity countermodel to every level below 1 \u2014 a genuine obstruction to sieve-only routes.",
-      "route": "Analyze the countermodel; determine whether weighted/one-sided routes (Chen, Li\u2013Liu 1+1.9) bypass it.",
+      "why": "The repo records a prime-free parity countermodel to every level below 1 — a genuine obstruction to sieve-only routes.",
+      "route": "Analyze the countermodel; determine whether weighted/one-sided routes (Chen, Li–Liu 1+1.9) bypass it.",
       "assigned_to": null,
-      "note": "Astra Wave 2 (B003_B012_ASTRA_DISPERSION_PROJECTION.md): scanned 315 targets up to 2^20; O_true changes sign (negative on 7 powers of 2, positive on all 9 highly composite/primorial multiples; HL covariance predictor matches 273/288 signs, r=0.925); O>=-D>>-N log^2 N; left-prime erasure preserves all d,k>1 box statistics. Remains open."
+      "note": "Astra Wave 2 (B003_B012_ASTRA_DISPERSION_PROJECTION.md): scanned 315 targets up to 2^20; O_true changes sign (negative on 7 powers of 2, positive on all 9 highly composite/primorial multiples; HL covariance predictor matches 273/288 signs, r=0.925); O>=-D>>-N log^2 N; left-prime erasure preserves all d,k>1 box statistics. Remains open. Kimi update 2026-11-30: LWW arXiv:2610.20242 proves model HL-Chowla sum mu(p+2)=o(pi(x)) (zero semiprime weight, cannot cross parity barrier for genuine Lambda); Lichtman arXiv:2611.28392 binary Chowla-type bounds adjacent. Keep B-003 as honesty guard; no pure-sieve 1+1. User curated list 2026-11-29: arXiv:2606.14804 \"Mapping Mathematical Hardness\" claims to formalize the parity barrier quantitatively (odd/even prime-factor sets; sieve cannot give non-trivial lower bounds); PDF vendored papers/2606.14804.pdf; content NOT verified; parity barrier (B-003) unaffected.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30: LWW arXiv:2610.20242 proves model HL-Chowla sum mu(p+2)=o(pi(x)) (zero semiprime weight, cannot cross parity barrier for genuine Lambda); Lichtman arXiv:2611.28392 binary Chowla-type bounds adjacent. Keep B-003 as honesty guard; no pure-sieve 1+1."
+        },
+        {
+          "source": "attack/research/curated-reading-list-2026-11-29.md (user-supplied 2026-11-29); UNVERIFIED by us; no status change",
+          "finding": "User curated list 2026-11-29: arXiv:2606.14804 \"Mapping Mathematical Hardness\" claims to formalize the parity barrier quantitatively (odd/even prime-factor sets; sieve cannot give non-trivial lower bounds); PDF vendored papers/2606.14804.pdf; content NOT verified; parity barrier (B-003) unaffected."
+        }
+      ]
     },
     {
       "id": "B-004",
@@ -46,10 +62,19 @@
       "status": "open",
       "parallel": 8,
       "difficulty": "research",
-      "why": "Nov 2026 Gou\u2013Wang\u2013Xu route (arXiv:2611.18825v1) plus Pascadi Kloosterman bounds (arXiv:2611.34917v1); a critical conductor barrier remains.",
+      "why": "Nov 2026 Gou–Wang–Xu route (arXiv:2611.18825v1) plus Pascadi Kloosterman bounds (arXiv:2611.34917v1); a critical conductor barrier remains.",
       "route": "Moving-line and finite-endpoint one-sided criteria in proof/strong_goldbach_nov2026_ratios_attack.md.",
       "assigned_to": null,
-      "note": "Astra Wave 5 Strike 1B (B004_W5_LEE_GWX_PASCADI_STRIKE.md, parent re-verified): verified Lee (2610.32672v2), GWX (2611.18825v1), and Pascadi (2611.34917v1) directly from arXiv LaTeX sources; proved Lee's opposing-weight m/n kernel does not transfer to Goldbach reflection (Mellin shift ~ N >> U^(1/4)); proved GWX fixed-line threshold theta < 1-2*eta = 7/8 at eta=1/16 is hit with zero saving by ERH (7/8+eps; 29/32+eps on Lee's [3/64,5/64] box); Pascadi's 207/389 is height-aspect with O(1/log T) numerator shifts and gives no improvement. Remains open."
+      "note": "Astra Wave 5 Strike 1B (B004_W5_LEE_GWX_PASCADI_STRIKE.md, parent re-verified): verified Lee (2610.32672v2), GWX (2611.18825v1), and Pascadi (2611.34917v1) directly from arXiv LaTeX sources; proved Lee's opposing-weight m/n kernel does not transfer to Goldbach reflection (Mellin shift ~ N >> U^(1/4)); proved GWX fixed-line threshold theta < 1-2*eta = 7/8 at eta=1/16 is hit with zero saving by ERH (7/8+eps; 29/32+eps on Lee's [3/64,5/64] box); Pascadi's 207/389 is height-aspect with O(1/log T) numerator shifts and gives no improvement. Remains open. Kimi update 2026-11-30: GWX arXiv:2611.18825 PDF vendored at papers/2611.18825.pdf (was not in repo); barrier restated theta < 1-2*eta strictly; Lee arXiv:2610.32672 theta<~0.803 does NOT meet it; paper verified extant by download, analytic barrier unchanged; recommended merge with B-014 (NOT done; cross-link added). see attack/research/kimi-agent-goldbach-research-update",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30: GWX arXiv:2611.18825 PDF vendored at papers/2611.18825.pdf (was not in repo); barrier restated theta < 1-2*eta strictly; Lee arXiv:2610.32672 theta<~0.803 does NOT meet it; paper verified extant by download, analytic barrier unchanged; recommended merge with B-014 (NOT done; cross-link added). see attack/research/kimi-agent-goldbach-research-update"
+        }
+      ],
+      "related": [
+        "B-014"
+      ]
     },
     {
       "id": "B-005",
@@ -61,7 +86,13 @@
       "why": "The repo's ERH/Grand-RH attack records a parity survival theorem that blocks naive extensions.",
       "route": "proof/strong_goldbach_erh_attack.md; subcritical z=N^(2/9) and Chen-set one-sided reductions.",
       "assigned_to": null,
-      "note": "Astra Wave 6 Strike 2A (B005_W6_FUNCTION_FIELD_TRANSFER_STRIKE.md, parent re-verified 586 exact cases): transferred GWX's unconditional function-field cutoff identity (m4.tex:2778-3265) to Z; proved short divisors ALREADY yield full N*S(N)+o(N) at unconditional BV cutoff; proved long-divisor tail T_D escapes LWW/Lichtman semiprime zero-support (>=1/2-o(1) squarefree quotients hit every separated prime band); proved rowwise saving budget requires L^(-2) (centered weight) or aggregate limsup T_D/(N*S(N))<1 (eq. 5), or uniform power saving on two affine forms d=u+qt, z=v-kt of determinant +N (eq. 9). GWX Reciprocal Ratios/Chowla (m4.tex:3475-3577) gives only fixed-h same-slope cancellation. Remains open."
+      "note": "Astra Wave 6 Strike 2A (B005_W6_FUNCTION_FIELD_TRANSFER_STRIKE.md, parent re-verified 586 exact cases): transferred GWX's unconditional function-field cutoff identity (m4.tex:2778-3265) to Z; proved short divisors ALREADY yield full N*S(N)+o(N) at unconditional BV cutoff; proved long-divisor tail T_D escapes LWW/Lichtman semiprime zero-support (>=1/2-o(1) squarefree quotients hit every separated prime band); proved rowwise saving budget requires L^(-2) (centered weight) or aggregate limsup T_D/(N*S(N))<1 (eq. 5), or uniform power saving on two affine forms d=u+qt, z=v-kt of determinant +N (eq. 9). GWX Reciprocal Ratios/Chowla (m4.tex:3475-3577) gives only fixed-h same-slope cancellation. Remains open. Kimi update 2026-11-30: classical GRH now claimed proved externally; automorphic GL_2 Grand RH remains OPEN; re-scope: automorphic input is the only open hypothesis in this branch; classical GRH does not suffice. Hypothesis retained; nothing discharged.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30: classical GRH now claimed proved externally; automorphic GL_2 Grand RH remains OPEN; re-scope: automorphic input is the only open hypothesis in this branch; classical GRH does not suffice. Hypothesis retained; nothing discharged."
+        }
+      ]
     },
     {
       "id": "B-006",
@@ -85,7 +116,13 @@
       "why": "The 4*10^18 computational claim is the launchpad for the prime ladder; it is currently only a citation.",
       "route": "Design a distributed/certificate-based check; start with a native sieve to a modest bound and verify all even n; scale.",
       "assigned_to": null,
-      "note": "Astra Waves 2 & 3 (B007_COMPUTATIONAL_VERIFICATION_AUDIT.md, B007_W3_FIX_AND_SCALING.md): fixed unsigned-underflow false-PASS bug in verify/verify_finite.cpp (17 regressions pass); independent native check to 5e7 + all 2501 Pratt certs replayed; kernel-verified BinaryGoldbachUpTo 50000 in Lean v4.16.0 (40.3s build / 52.2s replay, allowed axioms only); 5-rung Pratt replay takes 1.48s (~11-12m projected for all 2501 rungs). Full 4e18 remains external."
+      "note": "Astra Waves 2 & 3 (B007_COMPUTATIONAL_VERIFICATION_AUDIT.md, B007_W3_FIX_AND_SCALING.md): fixed unsigned-underflow false-PASS bug in verify/verify_finite.cpp (17 regressions pass); independent native check to 5e7 + all 2501 Pratt certs replayed; kernel-verified BinaryGoldbachUpTo 50000 in Lean v4.16.0 (40.3s build / 52.2s replay, allowed axioms only); 5-rung Pratt replay takes 1.48s (~11-12m projected for all 2501 rungs). Full 4e18 remains external. Kimi update 2026-11-30: calr3/ternary-goldbach states binary Goldbach up to 4e18 as source-checked BinaryGoldbachInput + kernel-checked 2.5e8 Proth ladder to 1e27 (external, unverified by us); recommended as drop-in alternative/replayable input, NOT a substitute for our own independent re-verification; see B-019. PDF of calr3 not vendored.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30: calr3/ternary-goldbach states binary Goldbach up to 4e18 as source-checked BinaryGoldbachInput + kernel-checked 2.5e8 Proth ladder to 1e27 (external, unverified by us); recommended as drop-in alternative/replayable input, NOT a substitute for our own independent re-verification; see B-019. PDF of calr3 not vendored."
+        }
+      ]
     },
     {
       "id": "B-008",
@@ -94,7 +131,7 @@
       "status": "resolved",
       "parallel": 1,
       "difficulty": "easy",
-      "why": "The attack must know about new papers (e.g. Li\u2013Liu, GWX, Pascadi) within hours, not months.",
+      "why": "The attack must know about new papers (e.g. Li–Liu, GWX, Pascadi) within hours, not months.",
       "route": "news/monitor.py polling arXiv; feed.jsonl + digest.",
       "assigned_to": null,
       "resolution": "news/monitor.py built+verified (134 entries, dedupe confirmed); news/digest_top.py ranks vs blockers."
@@ -121,7 +158,13 @@
       "why": "L2 error gives single-coefficient allowance ~40N^(5/4)L^(3/2) but positivity needs ~N: exponent gap exactly 1/4. Markov controls counts, not sign at a fixed even N.",
       "route": "Pointwise signed minor-arc estimate; higher-moment/quasi-RH exceptional counts (may still allow isolated exceptions). Source: strong_goldbach_research.md blocker 1.",
       "assigned_to": null,
-      "note": "Astra Waves 2 & 3 (B010_B011_ASTRA_ZEROPAIR_MOMENTS.md, B011_W3_PERSISTENT_BETA_PUSH.md): sharp L^p moment beta(p)=p+1/2 proved; Wave 3 proved genuine companion model obeys ||S-M||_r >= ||S-M||_2 >= (1/sqrt(2)-1/2-o(1))sqrt(N log N) for all 2<=r<=inf, ruling out global sub-sqrt L^r Holder repair. Signed pointwise estimate remains open."
+      "note": "Astra Waves 2 & 3 (B010_B011_ASTRA_ZEROPAIR_MOMENTS.md, B011_W3_PERSISTENT_BETA_PUSH.md): sharp L^p moment beta(p)=p+1/2 proved; Wave 3 proved genuine companion model obeys ||S-M||_r >= ||S-M||_2 >= (1/sqrt(2)-1/2-o(1))sqrt(N log N) for all 2<=r<=inf, ruling out global sub-sqrt L^r Holder repair. Signed pointwise estimate remains open. Kimi update 2026-11-30: Guth-Maynard arXiv:2405.20552 zero-density N(sigma,T) << T^{30/13(1-sigma)} => recompute 1/4 gap (need alpha<2 vs currently 5/2); Pascadi arXiv:2611.34917 T^{0.532} twisted moment; Li-Liu arXiv:2610.26756 fourth-moment E(X) << X^{1/2+eps}; Maynard-Pandey-Radziwill arXiv:2608.14777 19/24 input. PDFs vendored in papers/. No checked improvement; gap remains open.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30: Guth-Maynard arXiv:2405.20552 zero-density N(sigma,T) << T^{30/13(1-sigma)} => recompute 1/4 gap (need alpha<2 vs currently 5/2); Pascadi arXiv:2611.34917 T^{0.532} twisted moment; Li-Liu arXiv:2610.26756 fourth-moment E(X) << X^{1/2+eps}; Maynard-Pandey-Radziwill arXiv:2608.14777 19/24 input. PDFs vendored in papers/. No checked improvement; gap remains open."
+        }
+      ]
     },
     {
       "id": "B-011",
@@ -133,7 +176,13 @@
       "why": "GRH fixes Re rho=1/2 but not cancellation in kernel (4); same-sign zero pairs with N^{i(gamma+gamma')} survive absolute summation.",
       "route": "Weighted conductor-uniform pair-correlation after summing centers, at each even N; do not assume Montgomery pair correlation applies. Source: strong_goldbach_research.md blocker 2.",
       "assigned_to": null,
-      "note": "Astra Wave 5 Strike 1C (B011_W5_CROSSQ_LOWZERO_STRIKE.md, parent re-verified in 3.7s): proved summing over q first at Q=floor(N^(2/3)) under ERH exposes a linear obstruction \u2014 zero frequency retains ordered von Mangoldt Goldbach coefficient (1+O(log^-4 N)), forcing nonzero frequencies to sum to -N*S(N)/e + O(N/sqrt(log N)) so o(N) is impossible; complete critical-line root isolation at N=128,160,192 (Arb <2e-9) shows within-modulus cancellation (0.136-0.157 of unitary budget) beats across-modulus (0.226-0.752). Pointwise lower bound remains open."
+      "note": "Astra Wave 5 Strike 1C (B011_W5_CROSSQ_LOWZERO_STRIKE.md, parent re-verified in 3.7s): proved summing over q first at Q=floor(N^(2/3)) under ERH exposes a linear obstruction — zero frequency retains ordered von Mangoldt Goldbach coefficient (1+O(log^-4 N)), forcing nonzero frequencies to sum to -N*S(N)/e + O(N/sqrt(log N)) so o(N) is impossible; complete critical-line root isolation at N=128,160,192 (Arb <2e-9) shows within-modulus cancellation (0.136-0.157 of unitary budget) beats across-modulus (0.226-0.752). Pointwise lower bound remains open. Kimi update 2026-11-30 (M2 wall): Lamzouri arXiv:2609.02882 zero simplicity/pair-correlation still open; Pascadi arXiv:2611.34917 T^{0.532} twisted zeta moment newest input; numerically probe liminf P_N° at Q=floor(N^{2/3}); need signed two-input estimate retaining common phase N^{i(gamma+gamma')}; survives GRH/Grand RH. PDFs vendored in papers/. Remains open.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30 (M2 wall): Lamzouri arXiv:2609.02882 zero simplicity/pair-correlation still open; Pascadi arXiv:2611.34917 T^{0.532} twisted zeta moment newest input; numerically probe liminf P_N° at Q=floor(N^{2/3}); need signed two-input estimate retaining common phase N^{i(gamma+gamma')}; survives GRH/Grand RH. PDFs vendored in papers/. Remains open."
+        }
+      ]
     },
     {
       "id": "B-012",
@@ -142,10 +191,20 @@
       "status": "open",
       "parallel": 5,
       "difficulty": "research",
-      "why": "Weights a_n^\u00b1 = K^-1 w(n)(1\u00b1lambda(n)) pass divisor tests to any level <1 under RH yet the plus sequence has no primes \u2014 sieve-only routes cannot distinguish primes.",
+      "why": "Weights a_n^± = K^-1 w(n)(1±lambda(n)) pass divisor tests to any level <1 under RH yet the plus sequence has no primes — sieve-only routes cannot distinguish primes.",
       "route": "Bilinear test sum a_{dk} lambda(d)lambda(k) with strict domination; or independent two-form theorem for genuine Lambda coefficients. Source: strong_goldbach_research.md blocker 3.",
       "assigned_to": null,
-      "note": "Astra Wave 6 Strike 2B (B012_W6_GL2_DETERMINANT_STRIKE.md, parent re-verified 41 local-density cases in 0.046s): proved under prime EH that s_N^2-o(1) <= o_N <= 2*s_N+o(1) uniformly in even N, so normalized off-diagonal o_N < 4 is strictly equivalent to s_N < 2 and optimized cofactor sieve squares have infimum exactly 4; proved on the 4-prime determinant q2*p1 - q1*p2 = N(q2-q1) that h*q1^(-1) = -N (mod q2), so the direct Poisson phase loses its inverse dependence on q1 and collapses the GL_2 spectral twist back to three correlated prime weights. Open across unconditional, Selberg (theta2=0), and GL_2 Grand RH. W39\u2013W50. The clipped-row singleton, reduced-slope divisor fibers, fixed ordinary differences and shared-cofactor spacing have exact strict verdicts. At (3/5,3/5) one may remove n^(3/5\u2212\u03b4) prescribed ordinary differences; throughout the kite, a shared divisor \u2265R of the two right remainders costs n^o(1)/R. High-slope M\u00f6bius cancellation with the true multiplicities remains open. See attack/audit/W39_W51_HANDOFF.md. W64. A fixed coprime denominator pair contributes at most LM X \u03c4(gcd(n,bd)) rows. See attack/audit/B012_W64_DENOMINATOR_PAIRS.md for the sparse-pair and high-frequency deductions. The dense signed sum is open."
+      "note": "Astra Wave 6 Strike 2B (B012_W6_GL2_DETERMINANT_STRIKE.md, parent re-verified 41 local-density cases in 0.046s): proved under prime EH that s_N^2-o(1) <= o_N <= 2*s_N+o(1) uniformly in even N, so normalized off-diagonal o_N < 4 is strictly equivalent to s_N < 2 and optimized cofactor sieve squares have infimum exactly 4; proved on the 4-prime determinant q2*p1 - q1*p2 = N(q2-q1) that h*q1^(-1) = -N (mod q2), so the direct Poisson phase loses its inverse dependence on q1 and collapses the GL_2 spectral twist back to three correlated prime weights. Open across unconditional, Selberg (theta2=0), and GL_2 Grand RH. W39–W50. The clipped-row singleton, reduced-slope divisor fibers, fixed ordinary differences and shared-cofactor spacing have exact strict verdicts. At (3/5,3/5) one may remove n^(3/5−δ) prescribed ordinary differences; throughout the kite, a shared divisor ≥R of the two right remainders costs n^o(1)/R. High-slope Möbius cancellation with the true multiplicities remains open. See attack/audit/W39_W51_HANDOFF.md. W64. A fixed coprime denominator pair contributes at most LM X τ(gcd(n,bd)) rows. See attack/audit/B012_W64_DENOMINATOR_PAIRS.md for the sparse-pair and high-frequency deductions. The dense signed sum is open. Kimi update 2026-11-30 (M3 wall): signed Type II on [N^{0.43835}, sqrt(N)]; obstruction at 0.47560; Pascadi c^{-1/12} arXiv:2511.08445 + N^{1/12}A^{1/3}+T^{0.532} arXiv:2611.34917; Blomer-Pascadi c^{-1/32} arXiv:2607.24311; prime EH => c<2 central band; subfish-zhou sieve scaffold suggested; parity-conservation deficit must be exceeded. PDFs vendored in papers/. Remains open. User curated list 2026-11-29: Ford-Maynard arXiv:2407.14368 theory of prime-producing sieves; Jared Duker Lichtman arXiv:2109.02851 modified linear sieve level x^{10/17} (twin primes; NOT nothing-for-Goldbach caveat preserved: source says nothing new for Goldbach problem); Runbo Li arXiv:2405.05727 combined sieve techniques; Green-Tao transference math/0404188, arXiv:1403.2957, arXiv:2106.09001, math/0610050, math/0405581 + Ostmann no-sumset result (Kimi B-013.4): transference cannot produce binary Goldbach; PDFs vendored papers/; unverified.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30 (M3 wall): signed Type II on [N^{0.43835}, sqrt(N)]; obstruction at 0.47560; Pascadi c^{-1/12} arXiv:2511.08445 + N^{1/12}A^{1/3}+T^{0.532} arXiv:2611.34917; Blomer-Pascadi c^{-1/32} arXiv:2607.24311; prime EH => c<2 central band; subfish-zhou sieve scaffold suggested; parity-conservation deficit must be exceeded. PDFs vendored in papers/. Remains open."
+        },
+        {
+          "source": "attack/research/curated-reading-list-2026-11-29.md (user-supplied 2026-11-29); UNVERIFIED by us; no status change",
+          "finding": "User curated list 2026-11-29: Ford-Maynard arXiv:2407.14368 theory of prime-producing sieves; Jared Duker Lichtman arXiv:2109.02851 modified linear sieve level x^{10/17} (twin primes; NOT nothing-for-Goldbach caveat preserved: source says nothing new for Goldbach problem); Runbo Li arXiv:2405.05727 combined sieve techniques; Green-Tao transference math/0404188, arXiv:1403.2957, arXiv:2106.09001, math/0610050, math/0405581 + Ostmann no-sumset result (Kimi B-013.4): transference cannot produce binary Goldbach; PDFs vendored papers/; unverified."
+        }
+      ]
     },
     {
       "id": "B-013",
@@ -154,10 +213,16 @@
       "status": "open",
       "parallel": 3,
       "difficulty": "research",
-      "why": "A random half of each \u00b1orbit has (1_D*1_D)(0)=0 while all nonzero Fourier coefficients are O(sqrt(M log M)) \u2014 density + small coefficients do not force the reflection center.",
+      "why": "A random half of each ±orbit has (1_D*1_D)(0)=0 while all nonzero Fourier coefficients are O(sqrt(M log M)) — density + small coefficients do not force the reflection center.",
       "route": "Positivity/average over multiple centers, or kernel with controlled signed energy; ternary has an extra Fourier factor. Source: strong_goldbach_research.md blocker 4.",
       "assigned_to": null,
-      "note": "Astra Wave 1 (B013_REFLECTION_HOLE_ATTACK.md): sharp Hoeffding bound sqrt(1+(M/2)log M) derived for all even M>=4; hole32 peak=5.648543; largest-conductor holes (2^k, 2p^2 incl. p=3) verified on 16 moduli with exact E-O=-g^2; U16 micro-lemma compiled in Lean v4.16.0; fiber surplus test fails for all 2p^2 with p>1190. W41\u2013W51. Finite Fourier, absolute CRT and reduced-conductor estimates passed strict checking. A paper deduction using Pascadi gives o(n) for the coprime sharp Fourier range 1\u2264|h|\u2264n^t, t<11/250 across the kite and t<7/125 at its balanced corner. The full primitive frequency shell and recombined signed discrepancy remain open. See attack/audit/W39_W51_HANDOFF.md."
+      "note": "Astra Wave 1 (B013_REFLECTION_HOLE_ATTACK.md): sharp Hoeffding bound sqrt(1+(M/2)log M) derived for all even M>=4; hole32 peak=5.648543; largest-conductor holes (2^k, 2p^2 incl. p=3) verified on 16 moduli with exact E-O=-g^2; U16 micro-lemma compiled in Lean v4.16.0; fiber surplus test fails for all 2p^2 with p>1190. W41–W51. Finite Fourier, absolute CRT and reduced-conductor estimates passed strict checking. A paper deduction using Pascadi gives o(n) for the coprime sharp Fourier range 1≤|h|≤n^t, t<11/250 across the kite and t<7/125 at its balanced corner. The full primitive frequency shell and recombined signed discrepancy remain open. See attack/audit/W39_W51_HANDOFF.md. Kimi update 2026-11-30: kite top band n^{3/5-delta} < |h| <= n^{4/5} inputs Pascadi arXiv:2511.08445 + arXiv:2611.34917; prime x prime/prime x semiprime skeleton Omega(q)=3 pockets remain live; ProofAtlas multiplier-collar task suggested as Lean wrapper. Keep Z/32Z witness as regression test. Remains open.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30: kite top band n^{3/5-delta} < |h| <= n^{4/5} inputs Pascadi arXiv:2511.08445 + arXiv:2611.34917; prime x prime/prime x semiprime skeleton Omega(q)=3 pockets remain live; ProofAtlas multiplier-collar task suggested as Lean wrapper. Keep Z/32Z witness as regression test. Remains open."
+        }
+      ]
     },
     {
       "id": "B-014",
@@ -169,7 +234,16 @@
       "why": "GWX theorem conditional on Hypothesis 1.1 of arXiv:2611.18825v1 (PDF not in repo); critical conductor barrier remains; supplied, unverified.",
       "route": "Moving-line and finite-endpoint one-sided criteria; joint product moments. Source: audit C27 + ratios_attack.md.",
       "assigned_to": null,
-      "note": "Astra Wave 5 Strike 1B (B004_W5_LEE_GWX_PASCADI_STRIKE.md): external arXiv LaTeX source verification COMPLETE for Lee (2610.32672v2), GWX (2611.18825v1), and Pascadi (2611.34917v1); exact theorem/equation statements verified. Underlying analytic q^(1-2*eta) conductor barrier remains open and consolidated with B-004."
+      "note": "Astra Wave 5 Strike 1B (B004_W5_LEE_GWX_PASCADI_STRIKE.md): external arXiv LaTeX source verification COMPLETE for Lee (2610.32672v2), GWX (2611.18825v1), and Pascadi (2611.34917v1); exact theorem/equation statements verified. Underlying analytic q^(1-2*eta) conductor barrier remains open and consolidated with B-004. Kimi update 2026-11-30: PDF vendored at papers/2611.18825.pdf; barrier theta < 1-2*eta strictly; recommended merge with B-004 (cross-link added; NOT merged). Note says consolidated with B-004 in prose. Remains open.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30: PDF vendored at papers/2611.18825.pdf; barrier theta < 1-2*eta strictly; recommended merge with B-004 (cross-link added; NOT merged). Note says consolidated with B-004 in prose. Remains open."
+        }
+      ],
+      "related": [
+        "B-004"
+      ]
     },
     {
       "id": "B-015",
@@ -178,10 +252,20 @@
       "status": "open",
       "parallel": 5,
       "difficulty": "research",
-      "why": "Repo narrows a to 1.8999998 (uncond) / 1.39998 (WEH(0.999)); diverges as b down to 1 \u2014 cannot reach a=1. arXiv:2606.05224v2 supplied, not verified.",
+      "why": "Repo narrows a to 1.8999998 (uncond) / 1.39998 (WEH(0.999)); diverges as b down to 1 — cannot reach a=1. arXiv:2606.05224v2 supplied, not verified.",
       "route": "New supply estimates carrying parity; Selberg upper sieve. Source: audit C32 + persistent_push.md.",
       "assigned_to": null,
-      "note": "Astra Waves 1 & 3 (B015_B005_SIEVE_NARROWING_ATTACK.md, B004_B015_W3_PERSISTENT_THRESHOLD_PUSH.md): narrowing coefficient tightened 200 -> 8 -> 4 via product-averaged bilinear large sieve (loss <= (2/theta)log((a-1)/(b-1))), reaching b=1.899956 (uncond. theta=1/2) and b=1.393854 (WEH(0.999) in supply & loss), given [U] Li-Liu supply. Divergence as b->1+ remains structural."
+      "note": "Astra Waves 1 & 3 (B015_B005_SIEVE_NARROWING_ATTACK.md, B004_B015_W3_PERSISTENT_THRESHOLD_PUSH.md): narrowing coefficient tightened 200 -> 8 -> 4 via product-averaged bilinear large sieve (loss <= (2/theta)log((a-1)/(b-1))), reaching b=1.899956 (uncond. theta=1/2) and b=1.393854 (WEH(0.999) in supply & loss), given [U] Li-Liu supply. Divergence as b->1+ remains structural. Kimi update 2026-11-30: external Li-Liu 1+1.9 (arXiv:2606.05224) formalized in subfish-zhou/goldbach-lean (external, unverified by us); recommended close by import; PDF vendored at papers/2606.05224.pdf. DISCREPANCY: update cites repo narrowing 1.8999998/1.39998 vs synced upstream 1.899956/1.393854; logged, not resolved. Divergence as b->1 structural; remains open. User curated list 2026-11-29: external explicit Chen arXiv:2207.09452 (effective constants; for combining with numerical verification); Runbo Li arXiv:2405.05727 (distribution levels by Lichtman+Pascadi used); Jared Duker Lichtman arXiv:2109.02851 (x^{10/17} linear sieve; NOT \"Lichtman & Pascadi\"); subfish-zhou/goldbach-lean OnePlusOneNine.lean one_plus_one_nine r^10<=q^9 read; cloned repos/goldbach-lean; unverified by kernel re-run; B-015 discrepancy on OUR derived b numbers remains logged.",
+      "external_research": [
+        {
+          "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",
+          "finding": "Kimi update 2026-11-30: external Li-Liu 1+1.9 (arXiv:2606.05224) formalized in subfish-zhou/goldbach-lean (external, unverified by us); recommended close by import; PDF vendored at papers/2606.05224.pdf. DISCREPANCY: update cites repo narrowing 1.8999998/1.39998 vs synced upstream 1.899956/1.393854; logged, not resolved. Divergence as b->1 structural; remains open."
+        },
+        {
+          "source": "attack/research/curated-reading-list-2026-11-29.md (user-supplied 2026-11-29); UNVERIFIED by us; no status change",
+          "finding": "User curated list 2026-11-29: external explicit Chen arXiv:2207.09452 (effective constants; for combining with numerical verification); Runbo Li arXiv:2405.05727 (distribution levels by Lichtman+Pascadi used); Jared Duker Lichtman arXiv:2109.02851 (x^{10/17} linear sieve; NOT \"Lichtman & Pascadi\"); subfish-zhou/goldbach-lean OnePlusOneNine.lean one_plus_one_nine r^10<=q^9 read; cloned repos/goldbach-lean; unverified by kernel re-run; B-015 discrepancy on OUR derived b numbers remains logged."
+        }
+      ]
     },
     {
       "id": "B-016",
@@ -207,6 +291,37 @@
       "assigned_to": null,
       "source": "audit/ERH_ROUTE_ANALYSIS.md section 3.2",
       "resolution": "lean/Goldbach/Detector.lean: liouville_prime_detector_cuberough + helpers, lake build exit 0."
+    },
+    {
+      "id": "B-018",
+      "title": "M0: import proved-GRH library (lsernau/grh-lean) and discharge repo GRH/ERH axioms",
+      "program": "cond",
+      "status": "open",
+      "parallel": 8,
+      "difficulty": "research",
+      "why": "Kimi update 2026-11-30 claims classical GRH proved 2026-11-20 (Alpöge+Claude, Lean; externally verified by Sutherland/Rubinstein) and that lsernau/grh-lean (Apache-2.0) can discharge this repo's GRH/ERH axioms. EXTERNAL claim, UNVERIFIED by us; nothing is discharged until we build + axiom-audit ourselves.",
+      "route": "Pin lsernau/grh-lean to a verified commit; add Lake dependency; discharge repo GRH axioms; re-export weak Goldbach + exceptional-set theorems; `#print axioms` shows only propext/Classical.choice/Quot.sound; do NOT re-prove GRH in-repo.",
+      "assigned_to": null,
+      "source": "attack/research/kimi-agent-goldbach-research-update §2.1/§4.1/§5 M0; NOT checked",
+      "note": "Highest-leverage recommendation in source update. Hypothesis stays recorded; conditional results remain conditional until axioms are actually discharged in a checked build. Pointwise Strong Goldbach unaffected. Risk: dependency surgery breaks claims map; pin verified commit; never track master blindly.",
+      "issue": 14
+    },
+    {
+      "id": "B-019",
+      "title": "M1: adopt calr3 BinaryGoldbachInput + kernel-checked Proth ladder (1e27) as B-007 input; independent re-verification",
+      "program": "comput",
+      "status": "open",
+      "parallel": 5,
+      "difficulty": "medium",
+      "why": "Kimi update 2026-11-30: calr3/ternary-goldbach states binary Goldbach up to 4e18 as source-checked hypothesis and bridges to 1e27 with kernel-checked 2.5e8 Proth ladder; recommended alternative to bare 4e18 citation. EXTERNAL, UNVERIFIED by us; B-007 independent re-verification still required.",
+      "route": "Evaluate importing calr3's ladder as checked input; record explicit hypothesis like calr3 HYPOTHESES.md; independent small-scale re-verification 1e6 -> 1e9 -> ...; keep OeSHP14 4e18 citation as explicit hypothesis if adoption too heavy; do not block other work on this.",
+      "assigned_to": null,
+      "source": "attack/research/kimi-agent-goldbach-research-update §3.2 #7 / §5 M1; NOT checked",
+      "note": "Feeds B-007; does not prove pointwise Goldbach; no push of external checked claims into our map.",
+      "related": [
+        "B-007"
+      ],
+      "issue": 15
     }
   ]
 }

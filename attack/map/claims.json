@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/claims v1",
-  "updated_at": "2026-11-30T17:55:45.583429+00:00",
+  "updated_at": "2026-11-30T18:24:47.398286+00:00",
   "claims": [
     {
       "id": "GB-BINARY",
@@ -713,6 +713,14 @@
       "statement": "Goldbach.ProthLadder1e22: BinaryGoldbachUpTo (4 * 10^18) implies TernaryGoldbachUpTo (10^22) via a kernel-checked 2,501-rung Proth prime ladder (p_0 = 3,998,949,078,988,750,849 through p_2500 = 10,002,682,830,659,663,167,489, max gap <= 4*10^18 - 4), with Proth primality theorem and two-stage binary modular exponentiation proved from scratch.",
       "source": "attack/lean/Goldbach/ProthLadder1e22.lean; attack/audit/B019_PROTH_LADDER_1E22.statement; attack/audit/B019_PROTH_LADDER_1E22.md; attack/src/verify_proth_ladder_1e22.py",
       "notes": "Strict run a3b6ee109c454ffbaa2311f98a64d16a ACCEPTED (147s, 3.00 GiB peak RSS, 214 kernel-replayed constants, axioms [propext, Quot.sound, Classical.choice], sha256 d3d6bba10bbd2b917accd95743a5046dbd4c497e8ed731df1aaa73d862ca01a1); desk submission 0277cc8016bb4020abed2bd701114f47."
+    },
+    {
+      "id": "GB-B018-BINARY-EXCEPTIONAL-ENGINE",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.36.0 kernel check for Lemmas 2, 3a, 5; assembled Lemmas 6-7 take explicit hypotheses for BinaryGoldbachUpTo(4*10^18), Rosser-Schoenfeld psi-theta, and Lemmas 1/3b/4)",
+      "statement": "Goldbach.BinaryExceptionalEngine: formalizes real vonMangoldt R2_total and real J_int = n*exp(-n/X) on Lean v4.36.0 and proves unconditionally Lemma 2 (B(N) <= e^2 N(1+log N) and sum b(q)/q <= e^2(1+log N)^2 via squarefree multiplicativity and telescoping Euler product), Lemma 3a (X/(2e) <= J(X,n) <= X), unconditional Lemma 5 (|R2 - R2_prime| <= 2 log X (psi - theta)) + fourth-root margin (< X/100 for X > 4*10^18), and assembled Lemmas 6-7 (E(X) <= 2,000,000 sqrt(X) (log X)^3 and E(X)/X -> 0).",
+      "source": "attack/lean/Goldbach/BinaryExceptionalEngine.lean; attack/audit/B018_BINARY_EXCEPTIONAL_ENGINE.statement; attack/audit/B018_BINARY_EXCEPTIONAL_ENGINE.md",
+      "notes": "Strict run bb2c283b75884b7aae863f4892e81160 ACCEPTED (129.1s, 2.93 GiB peak RSS, 133 kernel-replayed constants, axioms [propext, Classical.choice, Quot.sound], sha256 6d0a8b056e30af1bbb67d49951cb6b3ff36246e8bc74025507ef393f5b378285); desk submission c61813bd6202428fa128c3ee26ac2695."
     }
   ]
 }

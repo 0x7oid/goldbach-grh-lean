@@ -1,0 +1,55 @@
+(∀ N : ℕ, 1 ≤ N →
+  (∑ q ∈ Finset.Icc 1 N,
+    if Squarefree q then ∏ p ∈ q.primeFactors, (2 * (p : ℝ) / ((p : ℝ) - 1)) else 0)
+    ≤ Real.exp 2 * (N : ℝ) * (1 + Real.log (N : ℝ)) ∧
+  (∑ q ∈ Finset.Icc 1 N,
+    (if Squarefree q then ∏ p ∈ q.primeFactors, (2 * (p : ℝ) / ((p : ℝ) - 1)) else 0) / (q : ℝ))
+    ≤ Real.exp 2 * (1 + Real.log (N : ℝ)) ^ 2) ∧
+(∀ X n : ℕ, 1 ≤ X → n ∈ Finset.Ioc (X / 2) X →
+  (X : ℝ) / (2 * Real.exp 1) ≤ (n : ℝ) * Real.exp (-(n : ℝ) / (X : ℝ)) ∧
+  (n : ℝ) * Real.exp (-(n : ℝ) / (X : ℝ)) ≤ (X : ℝ)) ∧
+(∀ X n : ℕ, 1 ≤ X → 4 ≤ n → n ≤ X →
+  |(∑ j ∈ Finset.Icc 1 (n - 1),
+      Real.exp (-(n : ℝ) / (X : ℝ)) *
+        ArithmeticFunction.vonMangoldt j * ArithmeticFunction.vonMangoldt (n - j)) -
+   (∑ j ∈ @Finset.filter ℕ (fun j => Nat.Prime j ∧ Nat.Prime (n - j))
+      (Classical.decPred _) (Finset.Icc 1 (n - 1)),
+      Real.exp (-(n : ℝ) / (X : ℝ)) * Real.log (j : ℝ) * Real.log ((n - j : ℕ) : ℝ))|
+    ≤ 2 * Real.log (X : ℝ) *
+      (∑ m ∈ @Finset.filter ℕ (fun m => ¬ Nat.Prime m) (Classical.decPred _) (Finset.Icc 1 X),
+        ArithmeticFunction.vonMangoldt m)) ∧
+(∀ (M2 T U : ℝ → ℕ → ℝ) (S2 : ℕ → ℝ),
+  (∀ n : ℕ, 2 < n → n ≤ 4 * 10 ^ 18 → Even n →
+    ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q) →
+  (∀ X : ℕ, 4 * 10 ^ 18 < X →
+    (∑ m ∈ @Finset.filter ℕ (fun m => ¬ Nat.Prime m) (Classical.decPred _) (Finset.Icc 1 X),
+      ArithmeticFunction.vonMangoldt m) ≤ (142620 / 100000 : ℝ) * Real.sqrt (X : ℝ)) →
+  (∀ X : ℕ, 4 * 10 ^ 18 < X →
+    (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+      ((∑ j ∈ Finset.Icc 1 (n - 1),
+          Real.exp (-(n : ℝ) / (X : ℝ)) *
+            ArithmeticFunction.vonMangoldt j * ArithmeticFunction.vonMangoldt (n - j)) -
+        M2 (X : ℝ) n) ^ 2)
+      ≤ 1600 * (X : ℝ) ^ ((5 : ℝ) / 2) * (Real.log (X : ℝ)) ^ 3 ∧
+    (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+      |T (X : ℝ) n|)
+      ≤ 2 * (X : ℝ) ^ ((3 : ℝ) / 2) * (Real.log (X : ℝ)) ^ 2 ∧
+    (∀ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+      (132032 / 100000 : ℝ) < S2 n ∧
+      0 ≤ U (X : ℝ) n ∧
+      |M2 (X : ℝ) n - ((n : ℝ) * Real.exp (-(n : ℝ) / (X : ℝ))) * S2 n|
+        ≤ |T (X : ℝ) n| + ((n : ℝ) * Real.exp (-(n : ℝ) / (X : ℝ))) * U (X : ℝ) n) ∧
+    (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+      |U (X : ℝ) n|)
+      ≤ 15 * Real.sqrt (X : ℝ) * Real.log (X : ℝ)) →
+  (∀ X : ℕ, 4 ≤ X →
+    ((@Finset.filter ℕ
+      (fun n => Even n ∧ ¬ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q)
+      (Classical.decPred _) (Finset.Icc 4 X)).card : ℝ)
+      ≤ 2000000 * Real.sqrt (X : ℝ) * (Real.log (X : ℝ)) ^ 3) ∧
+  Filter.Tendsto
+    (fun X : ℕ =>
+      ((@Finset.filter ℕ
+        (fun n => Even n ∧ ¬ ∃ p q : ℕ, Nat.Prime p ∧ Nat.Prime q ∧ n = p + q)
+        (Classical.decPred _) (Finset.Icc 4 X)).card : ℝ) / (X : ℝ))
+    Filter.atTop (nhds 0))

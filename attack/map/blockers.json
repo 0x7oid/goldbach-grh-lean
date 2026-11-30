@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/blockers v1",
-  "updated_at": "2026-11-30T19:12:27+00:00",
+  "updated_at": "2026-11-30T21:30:47+00:00",
   "note": "Enriched from audit/REPO_AUDIT.md (25 blockers catalogued); 7 highest-value seeded here.",
   "blockers": [
     {
@@ -25,7 +25,7 @@
       "why": "The repo's GRH result gives E(X)/X -> 0, not E(X) = 0. Closing the gap is the central blocker.",
       "route": "Fourier/reflection-hole and parity-countermodel analyses in proof/strong_goldbach_research.md; GRH zero-free-region refinements.",
       "assigned_to": null,
-      "note": "Astra Wave 1 (B002_ASTRA_CENTERING_ATTACK.md): H3 RH loss certified < 1.05e-7; U_N/(kappa*N) negative at 24967/24999 even N<=50000 (min -0.456535); PNT proves negative average of U_N; Lean v4.16.0 centering identities compiled. Pointwise signed lower bound remains open under ERH. Kimi update 2026-11-30: classical GRH (Dirichlet L-functions) claimed proved 2026-11-20 (Alp\u00f6ge+Claude, Lean; Sutherland/Rubinstein verified; external, unverified by us) => HL 1924 E(X) << X^{1/2+eps} claimed unconditional; recommended M0 import lsernau/grh-lean to discharge GRH axioms (see B-018). Pointwise binary Goldbach still open even under GRH; M2 zero-phase wall liminf P_N\u00b0 > -1/3 at Q=floor(N^{2/3}) retained.",
+      "note": "Astra Wave 1 (B002_ASTRA_CENTERING_ATTACK.md): H3 RH loss certified < 1.05e-7; U_N/(kappa*N) negative at 24967/24999 even N<=50000 (min -0.456535); PNT proves negative average of U_N; Lean v4.16.0 centering identities compiled. Pointwise signed lower bound remains open under ERH. Kimi update 2026-11-30: classical GRH (Dirichlet L-functions) claimed proved 2026-11-20 (Alp\u00f6ge+Claude, Lean; Sutherland/Rubinstein verified; external, unverified by us) => HL 1924 E(X) << X^{1/2+eps} claimed unconditional; recommended M0 import lsernau/grh-lean to discharge GRH axioms (see B-018). Pointwise binary Goldbach still open even under GRH; M2 zero-phase wall liminf P_N\u00b0 > -1/3 at Q=floor(N^{2/3}) retained. BinaryCircleMethodL2 (GB-B002-BINARY-CIRCLE-METHOD-L2, strict run 7fd1fd23e2c14cb6ba25ca4ac0d9b44c, 270 constants, Lean v4.36.0, axioms [propext, Classical.choice, Quot.sound]): formalized the complete real-analysis circle-method L^2 engine of Lemmas 1 and 3 of binary_goldbach_exceptional_proof.md (real Fourier inversion & 1/(2*pi^2*w) truncation tail, arctangent L^2 integral X/2, sum 1/phi(q) <= e(1+log H), sqrt(q/2) <= phi(q), Dirichlet approximation, disjoint piecewise M(X,alpha) on [-1/(2Q), 1-1/(2Q)] with L^2 bound & M_2(n) tail decomposition, real infinite S(X,alpha) exact Fourier coefficient R_2(X,n) & Parseval bound, and Lemma 1 pointwise ||S-M|| <= 20 X^(3/4) log X + Bessel L^2 error <= 1600 X^(5/2) (log X)^3). Together with BinaryExceptionalEngine (PR #20) and BinarySingularSeriesAndTails (PR #21), all Lemmas 1-7 are kernel-checked on real Mathlib definitions; pointwise GRH rational-arc eq. (1), explicit Chebyshev/Rosser-Schoenfeld bounds, 4*10^18 finite range, and pointwise Strong Goldbach (E(X)=0) remain OPEN.",
       "external_research": [
         {
           "source": "external research update attack/research/kimi-agent-goldbach-research-update (Kimi_Agent_Goldbach_Research_Update.zip, 2026-11-30); UNVERIFIED by us; no status change",

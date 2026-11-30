@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/claims v1",
-  "updated_at": "2026-11-30T21:30:47+00:00",
+  "updated_at": "2026-11-30T23:33:09+00:00",
   "claims": [
     {
       "id": "GB-BINARY",
@@ -8,7 +8,7 @@
       "status": "open",
       "hypothesis": "none",
       "source": "classical; also refs/goldbach-grh-lean",
-      "notes": "The target. Verified computationally to 4*10^18 (Oliveira e Silva, Herzog, Pardi 2014) \u2014 verify citation before using as a number."
+      "notes": "The target. Verified computationally to 4*10^18 (Oliveira e Silva, Herzog, Pardi 2014) — verify citation before using as a number."
     },
     {
       "id": "GB-WEAK",
@@ -36,7 +36,7 @@
     },
     {
       "id": "GB-CHEN",
-      "statement": "Every sufficiently large even n is p + P2 (prime plus product of at most two primes) \u2014 Chen's (1+2) theorem.",
+      "statement": "Every sufficiently large even n is p + P2 (prime plus product of at most two primes) — Chen's (1+2) theorem.",
       "status": "external",
       "hypothesis": "none",
       "source": "Chen 1973; formalization in subfish-zhou/goldbach-lean (not cloned)",
@@ -44,10 +44,10 @@
     },
     {
       "id": "GB-LILIU-19",
-      "statement": "Li\u2013Liu (1+1.9): eventual weighted count D19(N) > c*N/log^2(N) giving p + q with prime q and r in {1,prime}, r^10 <= q^9.",
+      "statement": "Li–Liu (1+1.9): eventual weighted count D19(N) > c*N/log^2(N) giving p + q with prime q and r in {1,prime}, r^10 <= q^9.",
       "status": "external",
       "hypothesis": "none",
-      "source": "arXiv:2606.05224 (Li\u2013Liu); discussed in cloned repo's research docs",
+      "source": "arXiv:2606.05224 (Li–Liu); discussed in cloned repo's research docs",
       "notes": "Published 2026 result, not verified by us. Potential blocker/route."
     },
     {
@@ -492,7 +492,7 @@
     },
     {
       "id": "GB-W40-FIXED-SLOPE",
-      "statement": "Goldbach.CofactorSlopeFiber bounds the number of fixed-ratio triples at x,a by the sum over divisors b of n\u2212ax of the divisor count of tbn.",
+      "statement": "Goldbach.CofactorSlopeFiber bounds the number of fixed-ratio triples at x,a by the sum over divisors b of n−ax of the divisor count of tbn.",
       "status": "checked",
       "hypothesis": "none",
       "source": "attack/lean/Goldbach/CofactorSlopeFiber.lean; attack/audit/B012_W40_FIXED_SLOPE_FIBERS.md",
@@ -500,7 +500,7 @@
     },
     {
       "id": "GB-W41-GRID-MAJORANT",
-      "statement": "Goldbach.FareyGridMajorant proves q c \u2265 1 for a nonnegative q-point Fourier grid majorant worth at least one at zero, with constant coefficient c and all other modes nonzero modulo q.",
+      "statement": "Goldbach.FareyGridMajorant proves q c ≥ 1 for a nonnegative q-point Fourier grid majorant worth at least one at zero, with constant coefficient c and all other modes nonzero modulo q.",
       "status": "checked",
       "hypothesis": "none",
       "source": "attack/lean/Goldbach/FareyGridMajorant.lean; attack/audit/B013_W41_FAREY_GRID_MAJORANT.md",
@@ -508,7 +508,7 @@
     },
     {
       "id": "GB-W42-RESONANT-SHIFTS",
-      "statement": "Goldbach.CofactorResonantShifts proves the complete quadratic-character sum at each nonzero shift mod p is \u22121, and \u03c7(y)\u03c7(z)=\u03c7(tu) whenever uy=tz with u,z nonzero modulo p.",
+      "statement": "Goldbach.CofactorResonantShifts proves the complete quadratic-character sum at each nonzero shift mod p is −1, and χ(y)χ(z)=χ(tu) whenever uy=tz with u,z nonzero modulo p.",
       "status": "checked",
       "hypothesis": "none",
       "source": "attack/lean/Goldbach/CofactorResonantShifts.lean; attack/audit/B012_W42_RESONANT_COFACTOR_SHIFTS.md",
@@ -516,7 +516,7 @@
     },
     {
       "id": "GB-W43-NUMERATOR-FIBER",
-      "statement": "Goldbach.CofactorNumeratorFiber bounds a fixed numerator with unrestricted denominators by encoding (b,d,z) as divisors b of n\u2212ax and d of tbn together with floor(z/(x/gcd(x,n))).",
+      "statement": "Goldbach.CofactorNumeratorFiber bounds a fixed numerator with unrestricted denominators by encoding (b,d,z) as divisors b of n−ax and d of tbn together with floor(z/(x/gcd(x,n))).",
       "status": "checked",
       "hypothesis": "none",
       "source": "attack/lean/Goldbach/CofactorNumeratorFiber.lean; attack/audit/B012_W43_ONE_SLOPE_COORDINATE.md",
@@ -660,7 +660,7 @@
     },
     {
       "id": "GB-W61-UNFACTORED-PRIME-PAIR-KITE",
-      "statement": "GoldbachWave61.unfactored_cs_in_m + lcm_phase_difference_eq + lcm_offdiag_gcd_dvd + unfactored_prime_pair_uniform_kite_upgrade: proves exact unfactored Cauchy-Schwarz dispersion in m, exact lcm(q1,q2) phase-difference reduction, exact zero-loss gcd factoring gcd(|h1*u2-h2*u1|, lcm(q1,q2)) | g*gcd(h1,u1)*gcd(h2,u2) (first power of g only), and strictly raises the uniform kite minimum for 100% unfactored (prime q x prime m) pairs from Wave 51's 11/250 = 0.0440 to 7/155 \u2248 0.04516 (+2.64%, sharp at (107/155, 3/5)) and the tip (7/10, 3/5) from 11/250 to 1/20 = 0.0500 (+13.6%, zero Pascadi/spectral/factoring).",
+      "statement": "GoldbachWave61.unfactored_cs_in_m + lcm_phase_difference_eq + lcm_offdiag_gcd_dvd + unfactored_prime_pair_uniform_kite_upgrade: proves exact unfactored Cauchy-Schwarz dispersion in m, exact lcm(q1,q2) phase-difference reduction, exact zero-loss gcd factoring gcd(|h1*u2-h2*u1|, lcm(q1,q2)) | g*gcd(h1,u1)*gcd(h2,u2) (first power of g only), and strictly raises the uniform kite minimum for 100% unfactored (prime q x prime m) pairs from Wave 51's 11/250 = 0.0440 to 7/155 ≈ 0.04516 (+2.64%, sharp at (107/155, 3/5)) and the tip (7/10, 3/5) from 11/250 to 1/20 = 0.0500 (+13.6%, zero Pascadi/spectral/factoring).",
       "status": "checked",
       "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
       "source": "attack/lean/Goldbach/UnfactoredPrimePairKiteUpgrade.lean; attack/audit/B013_W61_UNFACTORED_PRIME_PAIR_KITE.md",
@@ -668,7 +668,7 @@
     },
     {
       "id": "GB-W62-DETERMINANT-SECOND-MOMENT",
-      "statement": "GoldbachWave62.determinant_phase_collapse_eq + determinant_affine_lattice_iff + cauchy_schwarz_second_moment_self_defeat + local_second_moment_eq_singular_series_sq: formalizes the four exact obstructions of B012_W6_GL2_DETERMINANT_STRIKE.md \u2014 exact GL2 determinant Kloosterman-phase collapse e(-k*h*q1^(-1)/q2) = e(k*N/q2) for h=N*(q2-q1), exact affine lattice bijection for q2*p1 - q1*p2 = N*(q2-q1), exact Cauchy-Schwarz second-moment self-defeat s^2 <= m2 <= 2*s + sqrt(m2)*delta (giving m2 < 4 <-> s < 2 at the Selberg ceiling T <= 2), and exact local singular-series square ((l-1)*k_l^2)/(l^3*(1-1/l)^5) = s_l^2.",
+      "statement": "GoldbachWave62.determinant_phase_collapse_eq + determinant_affine_lattice_iff + cauchy_schwarz_second_moment_self_defeat + local_second_moment_eq_singular_series_sq: formalizes the four exact obstructions of B012_W6_GL2_DETERMINANT_STRIKE.md — exact GL2 determinant Kloosterman-phase collapse e(-k*h*q1^(-1)/q2) = e(k*N/q2) for h=N*(q2-q1), exact affine lattice bijection for q2*p1 - q1*p2 = N*(q2-q1), exact Cauchy-Schwarz second-moment self-defeat s^2 <= m2 <= 2*s + sqrt(m2)*delta (giving m2 < 4 <-> s < 2 at the Selberg ceiling T <= 2), and exact local singular-series square ((l-1)*k_l^2)/(l^3*(1-1/l)^5) = s_l^2.",
       "status": "checked",
       "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
       "source": "attack/lean/Goldbach/DeterminantSecondMomentObstruction.lean; attack/audit/B012_W62_DETERMINANT_SECOND_MOMENT_OBSTRUCTION.md",
@@ -676,7 +676,7 @@
     },
     {
       "id": "GB-W63-ULTRALOW-ZERO-RESONANCE",
-      "statement": "GoldbachWave63.unitary_character_quadratic_bound + reverse_formula_nonzero_freq_obstruction + probability_lp_ge_l2_floor + ultralow_scalar_criterion_and_balance: formalizes the four structural theorems of Waves 4-5 on B-010/B-011 \u2014 exact unitary character-matrix operator budget W_max * sum ||v_j||^2, exact reverse-formula nonzero-frequency resonance pinning |E_nz + S_main| <= eps_0 * R (proving E_nz = o(N) is impossible at Q = N^(2/3)), exact global L^r (r >= 2) Holder impossibility floor (sum mu ||f||^2)^r <= (sum mu ||f||^r)^2, and exact Wave 4 scalar criterion P_circ > -1/3 + eps/3 -> R > 0 with Q = N^(2/3) balance.",
+      "statement": "GoldbachWave63.unitary_character_quadratic_bound + reverse_formula_nonzero_freq_obstruction + probability_lp_ge_l2_floor + ultralow_scalar_criterion_and_balance: formalizes the four structural theorems of Waves 4-5 on B-010/B-011 — exact unitary character-matrix operator budget W_max * sum ||v_j||^2, exact reverse-formula nonzero-frequency resonance pinning |E_nz + S_main| <= eps_0 * R (proving E_nz = o(N) is impossible at Q = N^(2/3)), exact global L^r (r >= 2) Holder impossibility floor (sum mu ||f||^2)^r <= (sum mu ||f||^r)^2, and exact Wave 4 scalar criterion P_circ > -1/3 + eps/3 -> R > 0 with Q = N^(2/3) balance.",
       "status": "checked",
       "hypothesis": "none (unconditional Lean 4.33.1 kernel check)",
       "source": "attack/lean/Goldbach/UltraLowZeroResonanceBarrier.lean; attack/audit/B011_W63_ULTRALOW_ZERO_RESONANCE_BARRIER.md",
@@ -686,7 +686,7 @@
       "id": "GB-W64-DENOMINATOR-PAIRS",
       "status": "checked",
       "hypothesis": "none",
-      "statement": "For fixed positive n and coprime positive b,d, the number of simultaneous affine-congruence rows with 1 \u2264 x \u2264 X, 0 \u2264 a < Lb and 0 \u2264 c < Md is at most LM X \u03c4(gcd(n,bd)), also for arbitrary row subsets.",
+      "statement": "For fixed positive n and coprime positive b,d, the number of simultaneous affine-congruence rows with 1 ≤ x ≤ X, 0 ≤ a < Lb and 0 ≤ c < Md is at most LM X τ(gcd(n,bd)), also for arbitrary row subsets.",
       "source": "attack/lean/Goldbach/CofactorDenominatorPairs.lean; attack/audit/W64_DENOMINATOR_PAIRS.statement; attack/audit/B012_W64_DENOMINATOR_PAIRS.md",
       "notes": "Exact finite theorem Goldbach.CofactorDenominatorPairs; strict run 858ffa4f0d304d9586b59f140f35313a. The sparse-support asymptotic and highest-frequency estimate are paper deductions."
     },
@@ -774,7 +774,7 @@
       "id": "GB-B012-LIOUVILLE-NEAR-CUBE-FACTORS",
       "status": "checked",
       "hypothesis": "none",
-      "statement": "A negative-Liouville-sign composite m\u2264N<z^5 with every prime factor at least z is an ordered prime triple p*q*r, with z*q\u00b2\u2264N.",
+      "statement": "A negative-Liouville-sign composite m≤N<z^5 with every prime factor at least z is an ordered prime triple p*q*r, with z*q²≤N.",
       "source": "attack/lean/Goldbach/LiouvilleNearCubeFactors.lean; attack/audit/B012_LIOUVILLE_NEAR_CUBE_FACTORS.statement; attack/audit/B012_LIOUVILLE_NEAR_CUBE.md",
       "notes": "Strict run 7e4cb60e7fc249fe8020d51e33e93d34, desk submission ddc8dcc732fb4b4c891bce1c86562328. The uniform near-cube-root Selberg upper bound in the audit is a paper calculation."
     },
@@ -841,6 +841,14 @@
       "statement": "Goldbach.BinaryCircleMethodL2: formalizes the complete real-analysis circle-method L^2 engine of Lemmas 1 and 3 of proof/binary_goldbach_exceptional_proof.md on Lean v4.36.0 using real Mathlib definitions (MeasureTheory.integral, intervalIntegral, Complex.exp, ArithmeticFunction.vonMangoldt, ArithmeticFunction.moebius, Nat.totient, Squarefree): exact real Fourier inversion int (1/X - 2*pi*i*beta)^(-2) e(-n*beta) = n*exp(-n/X) and truncation tail <= 1/(2*pi^2*w), exact arctangent L^2 integral = X/2 and sum_{q<=H} 1/phi(q) <= e(1+log H), Euler totient lower bound sqrt(q/2) <= phi(q) and Dirichlet approximation, disjoint piecewise major-arc approximant M(X,alpha) on [c,c+1] with int ||M||^2 <= X*e*(1+log H)/2 and exact M_2(X,n) truncation decomposition, real infinite exponential sum S(X,alpha) with exact Fourier coefficient int S^2 e(-n*alpha) = R_2(X,n) and Parseval bound <= 1.039*X*(log X / 2 + 1), and complete Lemma 1 pointwise bound ||S - M|| <= 20*X^(3/4)*log X and Bessel L^2 error bound sum_{n in I} ||R_2(X,n) - M_2(X,n)||^2 <= 1600*X^(5/2)*(log X)^3 for X > 4*10^18.",
       "source": "attack/lean/Goldbach/BinaryCircleMethodL2.lean; attack/audit/B002_BINARY_CIRCLE_METHOD_L2.statement; attack/audit/B002_BINARY_CIRCLE_METHOD_L2.md",
       "notes": "Strict run 7fd1fd23e2c14cb6ba25ca4ac0d9b44c ACCEPTED (211.7s, 3.38 GiB peak RSS, 270 kernel-replayed constants, defs=[], axioms [propext, Classical.choice, Quot.sound], sha256 2543e4d5ad2ad9d0efc3f3c8e4afb392dc5c681f6bd8b2cad3d2c6e743b93df6); desk submission eb874a2e7ada46c191d668444de051e2. Together with PR #20 (BinaryExceptionalEngine) and PR #21 (BinarySingularSeriesAndTails), all Lemmas 1-7 of proof/binary_goldbach_exceptional_proof.md are now kernel-checked on real Mathlib definitions; pointwise GRH rational-arc bound (eq. 1), explicit Chebyshev/Rosser-Schoenfeld bounds, 4*10^18 finite range, and pointwise Strong Goldbach (E(X)=0) remain OPEN."
+    },
+    {
+      "id": "GB-B002-BINARY-EXCEPTIONAL-FULL",
+      "status": "checked",
+      "hypothesis": "none for Parts 1-4 (unconditional Lean v4.36.0 kernel proofs of Chebyshev theta(N) <= (log 4)N, psi(N) <= (3/2)(log 4)N, Rosser-Schoenfeld psi(X)-theta(X) <= 1.4262 sqrt(X) for X > 4*10^18, and complex Ramanujan sum reality Im(c_q(n)) = 0); Part 5 composes the exact already-strict-checked projections of BinaryExceptionalEngine (PR #20), BinarySingularSeriesAndTails (PR #21), and BinaryCircleMethodL2 (PR #22) together with BinaryGoldbachUpTo (4*10^18) and pointwise rational-arc GRH approximation (eq. 1) as explicit hypotheses",
+      "statement": "Goldbach.BinaryExceptionalFull: proves unconditionally on Lean v4.36.0 elementary Chebyshev/Erdos prime bounds theta(N) <= (log 4)N, psi(N) <= (3/2)(log 4)N, prime-power subtraction psi(X)-theta(X) <= 1.4262 sqrt(X) for X > 4*10^18 (discharging Rosser-Schoenfeld without zeta zeros), and Im(c_q(n)) = 0 for all q,n; replaces the Rosser-Schoenfeld Parseval constant in Lemma 1 with the unconditional Chebyshev Parseval bound; and composes the exact strict-checked projections of BinaryExceptionalEngine (PR #20), BinarySingularSeriesAndTails (PR #21), and BinaryCircleMethodL2 (PR #22) to prove E(X) <= 2,000,000 sqrt(X) (log X)^3 (all X >= 4) and E(X)/X -> 0 from only BinaryGoldbachUpTo (4*10^18) and pointwise rational-arc GRH eq. (1).",
+      "source": "attack/lean/Goldbach/BinaryExceptionalFull.lean; attack/audit/B002_BINARY_EXCEPTIONAL_FULL.statement; attack/audit/B002_BINARY_EXCEPTIONAL_FULL.md",
+      "notes": "Strict run 9ecfa72e7d5442c1a55dbecdb0938eca ACCEPTED (2.91 GiB peak RSS, 290 kernel-replayed constants, defs=[], axioms [propext, Classical.choice, Quot.sound], sha256 3b323b2d434768b55e8f1a3a7d1154294d0964e7c38f80d42933d05298fbb187); desk submission 52b9771e47c54ee2b0e0605cdea932cb. Independent 4-module lake env lean --stdin instantiation with PRs #20/#21/#22 passed in 28.68s (2.29 GiB RSS, axioms [propext, Classical.choice, Quot.sound]), reducing the entire binary_goldbach_exceptional_proof.md paper to only BinaryGoldbachUpTo (4*10^18) and pointwise rational-arc GRH eq. (1). Pointwise Strong Goldbach (E(X)=0), GRH eq. (1), and the 4*10^18 finite range remain OPEN."
     }
   ]
 }

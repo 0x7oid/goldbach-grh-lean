@@ -1,6 +1,6 @@
 {
   "schema": "goldbach-attack/claims v1",
-  "updated_at": "2026-11-30T16:42:11.685524+00:00",
+  "updated_at": "2026-11-30T17:55:45.583429+00:00",
   "claims": [
     {
       "id": "GB-BINARY",
@@ -705,6 +705,14 @@
       "statement": "lsernau/grh-lean PrimitiveDirichletLZerosOnLine directly implies calr3/ternary-goldbach PlattGRH, and combined with calr3 ternary_goldbach_large_of_hypotheses and ternary_goldbach_of_hypotheses yields GoldbachAttack.WeakGoldbachFrom (10^27) unconditionally and GoldbachAttack.BinaryGoldbachUpTo (4*10^18) -> GoldbachAttack.WeakGoldbach.",
       "source": "attack/lean/Goldbach/GrhPlattBridge.lean; attack/audit/B018_GRH_PLATT_BRIDGE.statement; attack/audit/B018_GRH_LEAN_AUDIT.md",
       "notes": "Goldbach.GrhPlattBridge; strict run 97e51a5a9c304771a7be6aaa3da5ccdb (Lean 4.36.0, axioms [propext, Classical.choice, Quot.sound], sha256 16a3bf0af502b424a9d62b7dde853e37ecba991cd7551b1ec0df7318c08d1f66); desk submission d78cfc1766054a24a03d6527689ba5f6."
+    },
+    {
+      "id": "GB-PROTH-LADDER-1E22",
+      "status": "checked",
+      "hypothesis": "none (unconditional Lean 4.36.0 kernel check; takes BinaryGoldbachUpTo (4*10^18) as an explicit implication hypothesis)",
+      "statement": "Goldbach.ProthLadder1e22: BinaryGoldbachUpTo (4 * 10^18) implies TernaryGoldbachUpTo (10^22) via a kernel-checked 2,501-rung Proth prime ladder (p_0 = 3,998,949,078,988,750,849 through p_2500 = 10,002,682,830,659,663,167,489, max gap <= 4*10^18 - 4), with Proth primality theorem and two-stage binary modular exponentiation proved from scratch.",
+      "source": "attack/lean/Goldbach/ProthLadder1e22.lean; attack/audit/B019_PROTH_LADDER_1E22.statement; attack/audit/B019_PROTH_LADDER_1E22.md; attack/src/verify_proth_ladder_1e22.py",
+      "notes": "Strict run a3b6ee109c454ffbaa2311f98a64d16a ACCEPTED (147s, 3.00 GiB peak RSS, 214 kernel-replayed constants, axioms [propext, Quot.sound, Classical.choice], sha256 d3d6bba10bbd2b917accd95743a5046dbd4c497e8ed731df1aaa73d862ca01a1); desk submission 0277cc8016bb4020abed2bd701114f47."
     }
   ]
 }

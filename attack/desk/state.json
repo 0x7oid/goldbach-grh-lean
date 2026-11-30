@@ -135,6 +135,15 @@
       "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/GrhPlattBridge.lean",
       "sha256": "16a3bf0af502b424a9d62b7dde853e37ecba991cd7551b1ec0df7318c08d1f66",
       "created": "2026-11-30T16:41:48Z"
+    },
+    {
+      "submission_id": "0277cc8016bb4020abed2bd701114f47",
+      "lease_id": "498139a1c0f7451f8b13b4f270200819",
+      "blocker_id": "B-019",
+      "holder": "antigravity-b019",
+      "file": "/home/matt-anis/dev/side projects/goldbach-grh-lean/attack/lean/Goldbach/ProthLadder1e22.lean",
+      "sha256": "d3d6bba10bbd2b917accd95743a5046dbd4c497e8ed731df1aaa73d862ca01a1",
+      "created": "2026-11-30T17:55:13Z"
     }
   ]
 }

@@ -172,3 +172,21 @@ During final ledger validation, an old scratch script named `queue.py` shadowed 
   Separately, plain `lake build` fails for `Goldbach` target: missing `attack/lean/Goldbach.lean`
   root (pre-existing upstream; not introduced by sync; not added).
 - **Map.** No `checked` claim added; B-012 remains `open`; nothing submitted on this lease.
+
+## 2026-11-30 — B-003 Liouville transfer and strict-checker setup
+
+- The Liouville construction scales both summands by a common factor. When
+  the base sum exceeds 2, any factor greater than 1 prevents simultaneous
+  primality. The no-positive-pair reflection also doubles both summands,
+  which takes them out of the set of integers with all prime factors greater
+  than a cutoff of at least 2. A new bound for the simultaneous exclusion of
+  small factors is still needed.
+- The initial mathlib fetch failed at Batteries with an HTTP/2 framing
+  error. A one-command HTTP/1.1 Git override recovered the pinned revision.
+  The first strict check, run `432808fc65ad4739b4d8a1e0832a3efa`, faulted
+  because the targeted cache supported the module build but lacked the
+  umbrella `Mathlib.olean` required by the strict driver. The full cache
+  download satisfied that prerequisite.
+- For a transfer, inspect whether the source proof's transformations
+  preserve the new support. On a fresh checkout, verify the strict
+  checker's cache prerequisite before judging a submitted proof.

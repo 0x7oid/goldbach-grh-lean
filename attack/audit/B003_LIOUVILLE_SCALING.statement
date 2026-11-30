@@ -1,0 +1,2 @@
+∀ c a b : ℕ, ((c * a).Prime ∧ (c * b).Prime) ↔
+  (c = 1 ∧ a.Prime ∧ b.Prime) ∨ (c.Prime ∧ a = 1 ∧ b = 1)

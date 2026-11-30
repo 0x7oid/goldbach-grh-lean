@@ -1,0 +1,41 @@
+(∀ X q : ℕ, 1 ≤ X → 1 ≤ q → Squarefree q →
+  (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+    |(∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+        Complex.exp (2 * Real.pi * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).re /
+      ((Nat.totient q : ℝ) ^ 2)|)
+    ≤ (X : ℝ) * (∏ p ∈ q.primeFactors, (2 * (p : ℝ) / ((p : ℝ) - 1))) / (q : ℝ) ^ 2) ∧
+(∀ X : ℕ, 4 * 10 ^ 18 < X →
+  let Q := Nat.floor (Real.sqrt (2 * Real.pi * (X : ℝ)))
+  let H := Q / 2
+  (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+    ∑ q ∈ Finset.Icc 1 H,
+      (if Squarefree q then
+        |(∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+            Complex.exp (2 * Real.pi * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).re /
+          ((Nat.totient q : ℝ) ^ 2)|
+      else 0) * ((q : ℝ) * (Q : ℝ) / Real.pi ^ 2))
+    ≤ 2 * (X : ℝ) ^ ((3 : ℝ) / 2) * (Real.log (X : ℝ)) ^ 2) ∧
+(∀ n : ℕ, 2 ≤ n → Even n →
+  Summable (fun q : ℕ =>
+    if 1 ≤ q ∧ Squarefree q then
+      |(∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+          Complex.exp (2 * Real.pi * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).re /
+        ((Nat.totient q : ℝ) ^ 2)|
+    else 0) ∧
+  (132032 / 100000 : ℝ) <
+    ∑' q : ℕ,
+      if 1 ≤ q ∧ Squarefree q then
+        (∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+            Complex.exp (2 * Real.pi * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).re /
+          ((Nat.totient q : ℝ) ^ 2)
+      else 0) ∧
+(∀ X : ℕ, 4 * 10 ^ 18 < X →
+  let H := Nat.floor (Real.sqrt (2 * Real.pi * (X : ℝ))) / 2
+  (∑ n ∈ @Finset.filter ℕ (fun n => 4 ≤ n ∧ Even n) (Classical.decPred _) (Finset.Ioc (X / 2) X),
+    ∑' q : ℕ,
+      if H < q ∧ Squarefree q then
+        |(∑ a ∈ (Finset.range q).filter (fun a => Nat.Coprime a q),
+            Complex.exp (2 * Real.pi * Complex.I * (-((a * n : ℕ) : ℂ) / (q : ℂ)))).re /
+          ((Nat.totient q : ℝ) ^ 2)|
+      else 0)
+    ≤ 15 * Real.sqrt (X : ℝ) * Real.log (X : ℝ))
